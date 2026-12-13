@@ -1,6 +1,6 @@
 ---
 name: perf
-description: Make code measurably faster or lighter without guessing - set a target, build a repeatable benchmark, profile to find where the time or memory actually goes, change one thing at a time, and keep only changes the numbers support. Covers backend latency, database queries, frontend load and render, memory, and build or test speed. Use when something is slow, uses too much memory, costs too much to run, or before a launch with performance targets.
+description: Make code measurably faster or lighter without guessing: set a target, build a repeatable benchmark, profile to find where the time or memory actually goes, change one thing at a time, and keep only changes the numbers support. Covers backend latency, database queries, frontend load and render, memory, and build or test speed. Use when something is slow, uses too much memory, costs too much to run, or before a launch with performance targets.
 ---
 
 # Perf

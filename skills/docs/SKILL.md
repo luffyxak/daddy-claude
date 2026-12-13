@@ -1,6 +1,6 @@
 ---
 name: docs
-description: Write or fix documentation people actually use - READMEs, setup guides, API references, architecture notes, ADRs, changelogs and code comments - grounded in the real code and verified by running every command. Use when asked to write or update a README, document a module or API, explain the architecture, write an ADR or changelog, or when docs are out of date.
+description: Write or fix documentation people actually use: READMEs, setup guides, API references, architecture notes, ADRs, changelogs and code comments, grounded in the real code and verified by running every command. Use when asked to write or update a README, document a module or API, explain the architecture, write an ADR or changelog, or when docs are out of date.
 ---
 
 # Docs

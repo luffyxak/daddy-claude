@@ -1,7 +1,7 @@
 {
   "name": "daddy-claude",
-  "version": "2.0.0",
-  "description": "One plugin for the whole job: a front-door router, Luffy project adaptation and slop control, Gear 2nd to 5th rigor modes, per-project test and security plans, launch readiness, and self-improving project lessons.",
+  "version": "3.0.0",
+  "description": "One plugin for the whole job: a front-door router, question-driven intake, Luffy project adaptation and slop control for code and prose, Gear 2nd to 5th rigor modes, proof-only review, per-project test and security plans, launch readiness, loops, and self-improving project lessons.",
   "author": {
     "name": "luffyxak",
     "url": "https://github.com/luffyxak"
@@ -17,6 +17,9 @@
     "testing",
     "security",
     "deploy",
-    "harness"
+    "harness",
+    "review",
+    "prose",
+    "loops"
   ]
 }

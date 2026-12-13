@@ -35,7 +35,15 @@ For a bug fix, revert the fix (or stash it), run the new test and confirm it fai
 
 For new behavior, ask: if I deleted the core line of this change, would a test fail? If not, the coverage is decorative.
 
-## 4. Look at the diff once more
+## 4. Compare against a baseline when the claim is "better"
+
+For a claim like "faster", "smaller", "fewer errors" or "fixes the flaky test", one run proves little. Measure the same thing before and after:
+
+1. Check out the base (`git stash` or a worktree on the base commit) and run the measurement there.
+2. Run it on the change, the same way, the same number of times. Three runs at least for anything noisy; for a flaky test, run it 20 to 50 times on each side.
+3. Report both numbers side by side. A difference smaller than the run-to-run spread is no difference.
+
+## 5. Look at the diff once more
 
 ```bash
 git status
@@ -46,14 +54,23 @@ git diff
 - Nothing disabled to get to green: no skipped tests, loosened config, `--no-verify`, `# type: ignore` on new code.
 - If the `luffy` skill is installed, run its `scripts/slop.py`.
 
-## 5. Report honestly
+## 6. Report honestly
+
+Start the report with one verdict:
+
+- **VERIFIED**: every claim was checked by a command or a direct use, and passed.
+- **NOT VERIFIED**: something checked failed. Say what, first.
+- **INCONCLUSIVE**: the checks that matter could not run here. Say what would settle it.
 
 ```
+Verdict: VERIFIED
 Verified:
 - <command>: <result, e.g. "212 passed, 0 failed">
 - <manual check>: <what you did and what you saw>
 Not verified:
 - <what could not run here and why, e.g. "e2e suite needs a Postgres service">
+Baseline (if a claim was "better"):
+- <measurement>: before <x>, after <y>, spread <z>
 ```
 
 Never write "all tests pass" without having run them in this session. If something failed and you could not fix it, say so first, not last.

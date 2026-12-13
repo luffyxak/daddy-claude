@@ -1,6 +1,6 @@
 ---
 name: security
-description: Defensive security review of code you are authorized to assess - map the system and its trust boundaries, hunt for vulnerabilities by focus area, verify each candidate separately from finding it, rate severity from preconditions, then patch with a regression test and a search for variants. Use when asked for a security review, audit, threat model, vulnerability scan, "is this safe", or before shipping code that handles auth, payments, user input, files or secrets.
+description: Defensive security review of code you are authorized to assess: map the system and its trust boundaries, hunt for vulnerabilities by focus area, verify each candidate separately from finding it, rate severity from preconditions, then patch with a regression test and a search for variants. Use when asked for a security review, audit, threat model, vulnerability scan, "is this safe", or before shipping code that handles auth, payments, user input, files or secrets.
 ---
 
 # Security

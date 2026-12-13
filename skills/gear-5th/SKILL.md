@@ -1,6 +1,6 @@
 ---
 name: gear-5th
-description: Gear 5th, the full release mode - takes a product from idea to a deploy-ready release candidate. Everything in Gear 4th plus discovery and a written spec the user approves, recorded architecture decisions, every test layer the project needs, a full threat-modelled security review, performance targets, docs, a release checklist with rollback, and a final red-team pass by agents that try to break it. Stops before deploy for the user's yes. Use when the user says "gear 5th", "gear 5" or "go all out", or wants an app or major release built end to end.
+description: Gear 5th, the full release mode: takes a product from idea to a deploy-ready release candidate. Everything in Gear 4th plus discovery and a written spec the user approves, recorded architecture decisions, every test layer the project needs, a full threat-modelled security review, performance targets, docs, a release checklist with rollback, and a final red-team pass by agents that try to break it. Stops before deploy for the user's yes. Use when the user says "gear 5th", "gear 5" or "go all out", or wants an app or major release built end to end.
 ---
 
 # Gear 5th: release
@@ -11,8 +11,9 @@ The top gear. Nothing is assumed working until something independent has tried t
 
 | Addition | How |
 |---|---|
-| Discovery before design | questions that change what gets built (users, scale, data, constraints, budget), answered by the user or stated as assumptions |
+| Discovery before design | `grill-me`: one question at a time about goal, users, scope, data, integrations, quality and delivery, saved to `.luffy/brief.md`; anything unanswered becomes a stated assumption |
 | A spec the user signs off | `plan` at full depth: user journeys, non-goals, acceptance checks, risks |
+| Best of several attempts | `arena` for the decisions that are hardest to undo (data model, API shape, the main screen): three independent attempts graded on a rubric written first |
 | Recorded decisions | `docs/decisions/NNNN-title.md` for each choice that would be expensive to reverse (stack, database, auth, hosting), with the options weighed |
 | Every test layer that fits | `test-plan` for the whole project, all `must` and `should` layers built and run, including load and accessibility where they apply |
 | Full security review | `security` steps 0 to 6 on the whole system, every High challenged, the report kept out of public commits until fixed |
@@ -23,8 +24,8 @@ The top gear. Nothing is assumed working until something independent has tried t
 
 ## Phases and checkpoints
 
-1. **Discover** and write assumptions. Checkpoint: the user confirms or corrects them.
-2. **Specify** (`plan`) and **decide** (decision records). Checkpoint: the user approves the spec and the stack.
+1. **Discover** with `grill-me` and write assumptions. Checkpoint: the user confirms or corrects them.
+2. **Specify** (`plan`, after `sharpen` on the request) and **decide** (decision records, with `arena` for the riskiest choice). Checkpoint: the user approves the spec and the stack.
 3. **Build** in the Gear 4th loop, milestone by milestone, with test plan, security and performance checked at each.
 4. **Harden**: full test plan run, full security review, performance against targets, `ui-critic` for UI, accessibility.
 5. **Prepare release**: `launch` until no FAILs, docs, release checklist, `git-ship`.

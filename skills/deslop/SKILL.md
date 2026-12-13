@@ -1,6 +1,6 @@
 ---
 name: deslop
-description: Remove the tells of machine-written code and prose - narrating comments, dead code, placeholder names, swallowed errors, marketing words, filler, inflated claims and formulaic structure - without changing behavior or meaning. Use when asked to "remove AI slop", "make this not sound like AI", "clean up generated code", humanize docs or READMEs, or tidy a diff before review.
+description: Remove the tells of machine-written code and prose: narrating comments, dead code, placeholder names, swallowed errors, marketing words, filler, inflated claims and formulaic structure, without changing behavior or meaning. Use when asked to "remove AI slop", "make this not sound like AI", "clean up generated code", humanize docs or READMEs, or tidy a diff before review.
 ---
 
 # Deslop
@@ -35,24 +35,10 @@ Run the project's tests after cleaning. Deslopping must not change behavior.
 
 ## Prose
 
-Applies to READMEs, docs, PR descriptions, commit messages and user-facing copy.
-
-| Slop | Fix |
-|---|---|
-| Marketing words: seamless, robust, powerful, cutting-edge, blazing fast, revolutionary, unleash | Say what it does. "Handles 10k requests/s on one core" instead of "blazing fast". | <!-- slop: ignore -->
-| Claims without measurement: "100x better", "the ultimate" | Remove, or replace with the measured number and how it was measured. | <!-- slop: ignore -->
-| Openers that announce instead of say: "In today's fast-paced world", "Let's dive in", "It's worth noting that" | Delete the opener; start with the point. | <!-- slop: ignore -->
-| Not-X-but-Y contrasts and rule-of-three lists used for rhythm | Write the plain statement. Use a list only when there are really that many items. |
-| Every paragraph ending in a one-line moral | Cut the moral. |
-| Bold labels on every bullet, emoji section headers | Plain bullets. Headings that name the content. |
-| Hedging stacks: "may potentially help to possibly improve" | One verb, one claim. |
-| Passive voice that hides who acts | Name the actor: "The CLI writes the config", not "The config is written". |
-| Em-dashes everywhere | Commas, periods or parentheses. |
-
-Keep every fact, number, command and link. Keep the author's voice where it is clearly theirs. Shorter is usually better but not the goal; clarity is.
+Comments and docstrings are part of the code pass above. For READMEs, docs, PR descriptions, commit messages and user-facing copy, use the `unslop` skill: it has its own scanner (`unslop.py`) with rules for AI vocabulary, dashes, chatbot phrases, filler, title-case headings and bold labels, and a set of judgment rules for what a scanner cannot see.
 
 ## Done
 
 - The scanner reports nothing above info level on the cleaned lines, or each remaining line is marked intentional.
 - Tests pass and behavior is unchanged.
-- Prose says the same things in fewer, plainer words.
+- Any prose in the change passes `unslop`.

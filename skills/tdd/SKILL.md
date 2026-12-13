@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: Build or fix behavior test-first - write a failing test that states the requirement, make it pass with the simplest code, then clean up with the test as a safety net. Also covers what makes tests worth keeping. Use when asked for TDD, test-first, red-green-refactor, when fixing a bug, when adding logic with tricky edge cases, or when asked to add or improve tests.
+description: Build or fix behavior test-first: write a failing test that states the requirement, make it pass with the simplest code, then clean up with the test as a safety net. Also covers what makes tests worth keeping. Use when asked for TDD, test-first, red-green-refactor, when fixing a bug, when adding logic with tricky edge cases, or when asked to add or improve tests.
 ---
 
 # TDD

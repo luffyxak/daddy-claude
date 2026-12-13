@@ -25,6 +25,7 @@ Create `.marathon/` at the repo root (add it to `.git/info/exclude` unless the o
   progress.md      the single source of truth for where the build stands
   contracts/       one file per chunk: what will be built and how it will be checked
   reviews/         the evaluator's verdict for each chunk
+  decisions.tsv    one row per decision, with the reason and what was rejected
   handoff.md       written before any context reset or session end
 ```
 
@@ -51,6 +52,17 @@ The `agents/planner.md` and `agents/evaluator.md` definitions in this toolkit ca
 5. **Decide.** All criteria pass: mark the step done and move on. Any failure: the builder fixes exactly what the review lists and the evaluator re-checks. After three failed rounds on the same criterion, stop and record it as a blocker in `progress.md` with what was tried.
 6. **Repeat** until every step is done or only blockers remain. Then run a final whole-product evaluation against the spec, not just the last contract.
 
+## Logging decisions
+
+Every choice a later session might question goes in the decision log the moment it is made: a library, a data shape, a cut from scope, a workaround. A fresh session reads the log before changing direction, so it does not reopen settled questions or quietly undo them.
+
+```bash
+python3 <this-skill-dir>/scripts/decision_log.py add "Store money as integer cents" --why "float rounding broke totals" --rejected "Decimal column" --step 3
+python3 <this-skill-dir>/scripts/decision_log.py list
+```
+
+To reverse a decision, add a new one with `--replaces <id>` and the reason; the old row stays as history.
+
 ## Keeping the evaluator honest
 
 Out of the box an evaluator finds real problems and then talks itself into approving anyway. Counter that in its brief and in how you read its output:
@@ -65,7 +77,7 @@ Executable evidence beats argument: a failing test, a curl transcript, a screens
 
 ## Surviving context limits
 
-Before a session ends or the context is reset, the builder writes `handoff.md` (see the `handoff` skill): what is done, what is in progress, the exact next action, and anything surprising. A fresh session starts by reading `handoff.md`, `progress.md` and the current contract, then running the test suite to confirm the state on disk matches the notes.
+Before a session ends or the context is reset, the builder writes `handoff.md` (see the `handoff` skill): what is done, what is in progress, the exact next action, and anything surprising. A fresh session starts by reading `handoff.md`, `progress.md`, the decision log and the current contract, then running the test suite to confirm the state on disk matches the notes.
 
 Never rely on memory of a previous session. If it is not in a file or in git, it did not happen.
 

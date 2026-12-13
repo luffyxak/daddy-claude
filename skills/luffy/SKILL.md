@@ -82,7 +82,7 @@ Each rule has a reason and a check. Cite rules by ID in reviews and reports ("vi
 | L13 | **Keep public surfaces stable.** Signatures, exported names, routes, CLI flags, config keys, schemas and file formats stay as they are unless the task says to change them. If one must change, update every caller and say so. | search for every caller |
 | L14 | **Never weaken the safety net.** No skipped or deleted tests, loosened lint rules, `--no-verify`, disabled type checks or committed secrets to get to green. | slop S044, S050, S051; diff of config files |
 
-The detailed version, with bad and good examples for each rule, is in [references/rules.md](references/rules.md).
+The detailed version, with bad and good examples for each rule, is in [references/rules.md](references/rules.md). The principles behind the rules, for cases the rules do not cover, are in [references/principles.md](references/principles.md).
 
 ## 4. Finish line
 

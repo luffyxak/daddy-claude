@@ -5,15 +5,16 @@
 <p align="center">
   <a href="https://github.com/luffyxak/daddy-claude/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/luffyxak/daddy-claude/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
-  <img alt="23 skills" src="https://img.shields.io/badge/skills-23-orange.svg">
+  <img alt="37 skills" src="https://img.shields.io/badge/skills-37-orange.svg">
   <img alt="5 agents" src="https://img.shields.io/badge/agents-5-orange.svg">
-  <img alt="4 hooks" src="https://img.shields.io/badge/hooks-4-orange.svg">
+  <img alt="5 hooks" src="https://img.shields.io/badge/hooks-5-orange.svg">
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-informational.svg">
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-success.svg">
 </p>
 
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
+  <a href="docs/GUIDE.md">Guide</a> ·
   <a href="#what-you-can-ask">What you can ask</a> ·
   <a href="#the-gears">The gears</a> ·
   <a href="#luffy">Luffy</a> ·
@@ -35,11 +36,14 @@ Daddy Claude is one plugin for the whole coding job. Ask for anything, from "fix
 
 Coding agents are fast and still fail in familiar ways. They write in a style nobody on the team uses, add a helper that duplicates an old one, leave `# Added error handling` comments, make a test pass with `except: pass`, skip the tests that matter, and announce "all done" with nothing run. Daddy Claude goes after each of those directly:
 
+- **It asks before it builds.** For a new or vague project, `grill-me` asks the questions that change the result, one at a time with a default for each, and saves the answers as a brief every later step reads.
 - **It picks the work for you.** The `daddy` router maps any request to a chain of skills and a gear. If nothing installed fits, it searches for a well-maintained outside skill, MCP server or library, vets it, and proposes it. Nothing outside is installed without your yes.
 - **It fits into your codebase.** `luffy` measures the project (stack, commands, layout, conventions, CI gates) and holds every change to 14 rules backed by a 30-rule slop scanner.
 - **It tests what your project needs.** `test-plan` decides which test layers apply to this project, writes the plan, builds the missing tests and runs them.
 - **It checks security and deploy readiness.** `security` runs the scanners that fit your lockfiles and then a threat-modelled manual review. `launch` scores readiness from evidence and closes the gaps.
-- **It gets better at your project.** Lessons from each session are saved in the project and shown at the start of the next one.
+- **It proves its claims.** `verify` ends with a verdict, `blast-radius` finds and proves the one fact a change's safety rests on, and `challenge` keeps only review findings that come with proof.
+- **It gets better at your project.** Lessons from each session are saved in the project and shown at the start of the next one. `reflect` turns a session's corrections into lessons, and `correct` turns a mistake that keeps coming back into a check that fails.
+- **It explains itself.** Say "help" for every skill with example prompts, or "help: what does gear-4th do" for one.
 
 Everything is plain Markdown and standard-library Python. Nothing to install beyond copying files, and nothing phones home.
 
@@ -86,13 +90,24 @@ Python 3.10 or newer runs the scripts. `test-plan` reads the project through `lu
 | "Build me an invoicing app" | gear-5th (idea to a deploy-ready release candidate) |
 | "Is there an MCP server for Linear?" | daddy: search, vet, propose, install on your yes |
 
-You can also name any skill directly: "use the security skill on the payments service".
+| "Grill me about my app idea first" | grill-me → plan |
+| "CI is red on my PR" | ci-fix → verify |
+| "Is it safe to merge this?" | blast-radius → challenge |
+| "Keep going until the tests pass" | loop (repeats with a cap and a done check) |
+| "How does auth work here?" | explain |
+| "What did I get done this week?" | recall |
+| "Unslop the README" | unslop |
+| "help" | help: every skill, grouped, with example prompts |
+
+You can also name any skill directly: "use the security skill on the payments service". New to the toolkit? The [guide](docs/GUIDE.md) walks through a first session.
 
 ## How it works
 
 ```mermaid
 flowchart LR
     ask([Your request]) --> daddy{daddy router}
+    daddy -.->|vague| grill[grill-me: brief]
+    grill -.-> daddy
     daddy -->|picks| gear[Gear 2nd to 5th]
     daddy -->|routes| chain[Skill chain]
     daddy -.->|nothing fits| outside[Find and vet outside tools]
@@ -107,7 +122,7 @@ flowchart LR
     lessons -. next session .-> luffy
 ```
 
-Hooks run underneath all of it: a guard blocks destructive shell commands, the slop scanner checks every edit, the session-start hook loads the project profile and lessons, and a pre-compact hook saves state before the context is trimmed.
+Hooks run underneath all of it: a guard blocks destructive shell commands, the slop scanner checks every edit, the session-start hook loads the project profile, brief and lessons, a pre-compact hook saves state before the context is trimmed, and during a `loop` a stop hook keeps the work going until its finish line.
 
 ## The gears
 
@@ -127,12 +142,15 @@ flowchart LR
 | Test plan for the touched area | | ✓ | whole feature, incl. e2e | whole project, every layer |
 | Security | | scan + changed surface | full review of the feature | full threat-modelled review |
 | Independent reviewer and critic agents | | ✓ | ✓ | ✓ |
+| Blast radius: the change's one safety fact, proven | | ✓ | ✓ | ✓ |
 | Clean commits and PR description | | ✓ | ✓ | ✓ |
 | Milestone contracts, evaluator runs the app | | | ✓ | ✓ |
 | Performance budget | | | ✓ | targets on main journeys |
 | Launch readiness scorecard | | | ✓ | gaps closed, release checklist, rollback |
-| Survives context resets (handoff notes) | | | ✓ | ✓ |
-| Discovery, spec sign-off, decision records, docs | | | | ✓ |
+| Survives context resets (handoff notes, decision log) | | | ✓ | ✓ |
+| Proof-only adversarial review per milestone | | | ✓ | ✓ |
+| Discovery with grill-me, spec sign-off, decision records, docs | | | | ✓ |
+| Arena: three attempts at the hardest-to-undo choice | | | | ✓ |
 | Red team: three agents try to break the release | | | | ✓ |
 | Stops for you at | nothing extra | risky plans | spec, scope changes, anything external | assumptions, spec and stack, before deploy |
 
@@ -220,7 +238,7 @@ What it catches:
 | Names | `handle_stuff`, `data2`, `parse_v2`, `UserServiceFinal` |
 | Error handling and types | empty `catch`, `except: pass` (one or two lines), bare `except`, TypeScript `any`, suppressions with no reason, discarded Go errors |
 | Secrets | private keys, AWS, GitHub, Slack, Stripe, Google and common API key shapes |
-| Prose | marketing words, stock AI phrasing, "100x faster" claims with nothing behind them | <!-- slop: ignore -->
+| Prose | marketing words, stock AI phrasing, "100x faster" claims with nothing behind them (the `unslop` skill goes further for docs) | <!-- slop: ignore -->
 | Files | `SUMMARY.md`-style report files, `_backup` and `_copy` files |
 
 Silence a line that is intended with a trailing `slop: ignore` comment. With the plugin installed, the same scanner runs as a hook after every edit and hands its findings straight back to the agent.
@@ -288,30 +306,81 @@ The score weighs recent activity, adoption, license and maintenance, and lists b
 
 ## Every skill
 
+**Start here**
+
 | Skill | Use it to |
 |---|---|
 | [daddy](skills/daddy/SKILL.md) | Route any request to the right skills and gear, and find and vet outside tools |
+| [help](skills/help/SKILL.md) | Explain every skill, agent and hook, with example prompts |
+| [grill-me](skills/grill-me/SKILL.md) | Ask the questions that decide a project, one at a time, and save a brief |
 | [luffy](skills/luffy/SKILL.md) | Learn any codebase, keep every change clean and in its style, and keep per-project lessons |
+
+**Gears**
+
+| Skill | Use it to |
+|---|---|
 | [gear-2nd](skills/gear-2nd/SKILL.md) | Do one focused change, test-first, verified and slop-free |
-| [gear-3rd](skills/gear-3rd/SKILL.md) | Plan, build, security-check and independently review a cross-module change |
-| [gear-4th](skills/gear-4th/SKILL.md) | Run a multi-session build with contracts and an evaluator that uses the running app |
+| [gear-3rd](skills/gear-3rd/SKILL.md) | Plan, build, security-check, blast-radius and independently review a cross-module change |
+| [gear-4th](skills/gear-4th/SKILL.md) | Run a multi-session build with contracts, a decision log and an evaluator that uses the running app |
 | [gear-5th](skills/gear-5th/SKILL.md) | Take a product from idea to a deploy-ready release candidate with a red-team pass |
+
+**Plan and build**
+
+| Skill | Use it to |
+|---|---|
 | [plan](skills/plan/SKILL.md) | Turn a short request into a spec and a build plan with checkable steps |
-| [marathon](skills/marathon/SKILL.md) | Run a long build to completion with a planner, a builder and an independent evaluator |
-| [test-plan](skills/test-plan/SKILL.md) | Decide every test layer a project needs, build the missing tests and run the plan |
+| [sharpen](skills/sharpen/SKILL.md) | Rewrite a request into the deeper version an expert would ask for |
 | [tdd](skills/tdd/SKILL.md) | Build or fix behavior test-first and write tests worth keeping |
-| [verify](skills/verify/SKILL.md) | Prove a change works with the project's real commands before saying "done" |
+| [marathon](skills/marathon/SKILL.md) | Run a long build with a planner, a builder, an independent evaluator and a decision log |
+| [loop](skills/loop/SKILL.md) | Repeat a task across turns until a done check passes, with a hard cap |
+| [arena](skills/arena/SKILL.md) | Get several independent attempts, grade them on a rubric, keep the best |
+
+**Understand**
+
+| Skill | Use it to |
+|---|---|
+| [explain](skills/explain/SKILL.md) | Explain how code works, why it is built that way, or teach it plainly |
+| [recall](skills/recall/SKILL.md) | Recap recent work from git, find where work left off, find past decisions |
+
+**Check and fix**
+
+| Skill | Use it to |
+|---|---|
+| [verify](skills/verify/SKILL.md) | Prove a change works with real commands and a baseline, and end with a verdict |
 | [debug](skills/debug/SKILL.md) | Find the actual cause of a bug through reproduction and evidence, then fix it with a regression test |
 | [review](skills/review/SKILL.md) | Review a diff or PR for real defects, ranked by severity with confidence |
+| [challenge](skills/challenge/SKILL.md) | Send three adversarial reviewers at a change and keep only what they prove |
+| [blast-radius](skills/blast-radius/SKILL.md) | Find what a change can break and prove the fact its safety rests on |
 | [security](skills/security/SKILL.md) | Run the scanners that fit, then threat-model, hunt, verify and patch |
 | [perf](skills/perf/SKILL.md) | Set a target, benchmark, profile and keep only the changes the numbers support |
-| [launch](skills/launch/SKILL.md) | Score deploy readiness, close the gaps, and write a release checklist with rollback |
-| [refactor](skills/refactor/SKILL.md) | Restructure code in small verified steps without changing behavior |
-| [deslop](skills/deslop/SKILL.md) | Strip machine-written tells from code and prose without changing meaning |
+| [test-plan](skills/test-plan/SKILL.md) | Decide every test layer a project needs, build the missing tests and run the plan |
+| [ci-fix](skills/ci-fix/SKILL.md) | Read the real CI failure and fix one cause at a time until every check passes |
+
+**Ship**
+
+| Skill | Use it to |
+|---|---|
 | [git-ship](skills/git-ship/SKILL.md) | Split work into clean commits and write PR descriptions reviewers can act on |
+| [launch](skills/launch/SKILL.md) | Score deploy readiness, close the gaps, and write a release checklist with rollback |
+| [handoff](skills/handoff/SKILL.md) | Save state so a fresh session or a teammate can pick up the work |
+
+**Clean code and writing**
+
+| Skill | Use it to |
+|---|---|
+| [refactor](skills/refactor/SKILL.md) | Restructure code in small verified steps without changing behavior |
+| [deslop](skills/deslop/SKILL.md) | Strip machine-written tells from code and comments without changing behavior |
+| [unslop](skills/unslop/SKILL.md) | Scan and fix AI-sounding prose in docs, READMEs and messages |
 | [docs](skills/docs/SKILL.md) | Write READMEs, references, architecture notes and ADRs grounded in the code |
 | [ui-critic](skills/ui-critic/SKILL.md) | Grade a UI in a real browser on design, originality, craft and function, then iterate |
-| [handoff](skills/handoff/SKILL.md) | Save state so a fresh session or a teammate can pick up the work |
+
+**Learn and improve**
+
+| Skill | Use it to |
+|---|---|
+| [reflect](skills/reflect/SKILL.md) | Turn a session's corrections and discoveries into lessons and proposed edits |
+| [correct](skills/correct/SKILL.md) | Make a repeated mistake impossible with structure, types or a check |
+| [agent-ready](skills/agent-ready/SKILL.md) | Score and fix how well an agent can work in a repo |
 | [skill-forge](skills/skill-forge/SKILL.md) | Create, test and validate new skills |
 
 Skills load only when their description matches the task, so having all of them installed costs a few lines of context until one is needed. The full map, with agents, hooks and common chains, is in the [catalog](skills/daddy/references/catalog.md).
@@ -336,8 +405,9 @@ The agent that builds something is the wrong one to judge it. Each judge works i
 |---|---|---|
 | Before a shell command | `hooks/guard_bash.py` | Blocks commands that are destructive and almost never intended: `rm -rf` on `/`, `~` or `.`, force-push without a lease, `curl ... \| sh`, writes to disk devices, `chmod -R 777 /`, fork bombs |
 | After Edit or Write | `skills/luffy/scripts/slop.py --hook` | Scans the text just written and returns findings so the agent fixes them right away |
-| Session start | `hooks/session_start.py` | Loads the Luffy profile (refreshing it when stale), the project's top lessons and any handoff note |
+| Session start | `hooks/session_start.py` | Loads the Luffy profile (refreshing it when stale), the grill-me brief, the project's top lessons, an active loop and any handoff note |
 | Before compaction | `hooks/pre_compact.py` | Saves branch, uncommitted changes and recent commits to `.daddy/handoff-auto.md` |
+| When the agent stops | `hooks/loop.py` | Only during a `loop`: feeds the prompt back until the done promise appears or the iteration cap is reached |
 
 All hooks exit cleanly on unexpected input, so they cannot wedge a session.
 
@@ -348,6 +418,7 @@ All hooks exit cleanly on unexpected input, so they cannot wedge a session.
 | `DADDY_SLOP` | `warn` (default), `strict`, `off` | Slop hook level. `strict` adds info-level findings; `off` disables the hook |
 | `DADDY_GUARD` | unset, `off` | `off` disables the shell command guard |
 | `DADDY_AUTOREFRESH` | unset, `off` | `off` stops the session-start hook from refreshing a stale profile |
+| `DADDY_LOOP` | unset, `off` | `off` disables the loop stop hook |
 
 Working files the skills create in your project (`.luffy/`, `.daddy/`, `.marathon/`, `SECURITY-REVIEW/`) stay out of commits through `.git/info/exclude` unless you choose to share them. The test plan and release checklist go in `docs/` because they are meant to be kept.
 
@@ -360,12 +431,16 @@ daddy-claude/
 ├── assets/             icon, banner, demo, social preview
 ├── hooks/              hooks.json and the hook scripts
 ├── scripts/install.sh  copy skills into any skills directory
-├── skills/             23 skills, each a folder with SKILL.md
+├── docs/GUIDE.md       a first session, step by step
+├── skills/             37 skills, each a folder with SKILL.md
 │   ├── daddy/          router, repo vetting, catalog
 │   ├── luffy/          profiler, slop scanner, lessons
 │   ├── test-plan/      per-project test plan
 │   ├── security/       per-project scanner plan
 │   ├── launch/         readiness scorecard, deploy patterns
+│   ├── grill-me/       question bank and brief
+│   ├── unslop/         prose scanner
+│   ├── help/           explainer and example prompts
 │   └── ...
 └── tests/              pytest suite and sample projects
 ```
@@ -374,12 +449,13 @@ daddy-claude/
 
 ```bash
 pip install pytest ruff
-python -m pytest -q                                   # 106 tests
+python -m pytest -q                                   # 160 tests
 ruff check . && ruff format --check .
 python skills/skill-forge/scripts/validate.py skills  # every skill passes with no warnings
+python skills/help/scripts/explain.py --check         # every skill has a group and example prompts
 ```
 
-CI runs these on Python 3.10, 3.12 and 3.13 on Linux and on macOS, and scans the toolkit, docs included, with its own slop scanner. See [CONTRIBUTING.md](CONTRIBUTING.md) to add a skill or a rule.
+CI runs these on Python 3.10, 3.12 and 3.13 on Linux and on macOS, and scans the toolkit with its own slop scanner and the docs with its own prose scanner. See [CONTRIBUTING.md](CONTRIBUTING.md) to add a skill or a rule.
 
 ## Credits and license
 

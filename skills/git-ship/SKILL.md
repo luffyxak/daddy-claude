@@ -1,6 +1,6 @@
 ---
 name: git-ship
-description: Turn finished work into clean history and a reviewable pull request - split changes into logical commits, write messages in the repo's own style, name branches, write PR descriptions reviewers can act on, and handle rebases safely. Use when asked to commit, write a commit message, open or describe a PR, clean up history, split a commit, squash, rebase, or "ship it".
+description: Turn finished work into clean history and a reviewable pull request: split changes into logical commits, write messages in the repo's own style, name branches, write PR descriptions reviewers can act on, and handle rebases safely. Use when asked to commit, write a commit message, open or describe a PR, clean up history, split a commit, squash, rebase, or "ship it".
 ---
 
 # Git ship

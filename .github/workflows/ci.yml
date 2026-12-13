@@ -21,8 +21,12 @@ jobs:
       - run: ruff format --check .
       - name: Validate skills
         run: python skills/skill-forge/scripts/validate.py skills
+      - name: Check the help skill covers every skill
+        run: python skills/help/scripts/explain.py --check
+      - name: Scan the docs with the unslop prose scanner
+        run: python skills/unslop/scripts/unslop.py README.md docs agents skills/*/SKILL.md skills/*/references/*.md --min-level warn
       - name: Scan the toolkit with its own slop scanner
-        run: python skills/luffy/scripts/slop.py skills/*/scripts/*.py hooks/*.py tests/*.py skills/*/SKILL.md skills/*/references/*.md agents/*.md README.md --min-level info
+        run: python skills/luffy/scripts/slop.py skills/*/scripts/*.py hooks/*.py tests/*.py skills/*/SKILL.md skills/*/references/*.md agents/*.md README.md docs/*.md --min-level info
 
   test:
     runs-on: ${{ matrix.os }}

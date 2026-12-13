@@ -1,6 +1,6 @@
 ---
 name: daddy
-description: Front door for daddy-claude - reads any request, picks the right skills, agents and gear, runs them in order, and when nothing installed fits, finds and vets a well-maintained outside skill, MCP server, library or repo and proposes it. Use at the start of any coding task when unsure which skill applies, when the user says "daddy", "do it all", "handle this end to end", "what should I use for", or asks for something no other skill covers.
+description: Front door for daddy-claude: reads any request, picks the right skills, agents and gear, runs them in order, and when nothing installed fits, finds and vets a well-maintained outside skill, MCP server, library or repo and proposes it. Use at the start of any coding task when unsure which skill applies, when the user says "daddy", "do it all", "handle this end to end", "what should I use for", or asks for something no other skill covers.
 ---
 
 # Daddy
@@ -15,7 +15,9 @@ Write down, for yourself, in three lines:
 - **Surface**: which part of which project it touches. If the project has no `.luffy/profile.md`, the first skill in any chain is `luffy`.
 - **Risk**: what breaks, for whom, if this goes wrong. Production data, money, auth and public interfaces are high risk.
 
-If the goal is ambiguous in a way that would change what you build, ask one question. Otherwise pick the reasonable reading, say which, and go.
+If the goal is ambiguous in a way that would change what you build, ask one question. If many answers are missing (a new product, a vague "build me an app"), switch to `grill-me`, which asks them one at a time and saves a brief. Otherwise pick the reasonable reading, say which, and go.
+
+If the user is asking about the toolkit itself ("what does gear-4th do", "what can you do"), answer with `help` instead of running anything.
 
 ## 2. Pick the gear
 
@@ -46,6 +48,11 @@ The full map of skills, agents and common chains is in [references/catalog.md](r
 - **"Is this ready for production?"**: luffy, test-plan, security, launch
 - **"Make it faster"**: luffy, perf, verify
 - **Unfamiliar repo**: luffy (profile and Judgment), then whatever the task needs
+- **Vague idea for a new project**: grill-me, plan, then the gear that fits
+- **"CI is red"**: ci-fix, verify
+- **"Is it safe to merge?"**: blast-radius, challenge
+- **"How does this work?" / "Why is it like this?"**: explain
+- **"What did I do this week?"**: recall
 
 Run each skill in the chain fully before the next. Skip a skill only when it clearly adds nothing, and say which you skipped.
 
@@ -74,5 +81,6 @@ If nothing good exists, say so, and offer to build the missing piece as a projec
 After the chain finishes:
 
 - Report in the format the last skill uses (usually `verify`'s): what changed, what was verified, what was not.
-- Record what this project taught you with `luffy`'s lessons script (step 5 of the luffy skill), so the next session starts smarter.
+- Record what this project taught you with `luffy`'s lessons script (step 5 of the luffy skill), or run `reflect` after a long session, so the next session starts with it.
+- If the same mistake came up twice, offer `correct` to turn it into a check.
 - If a gap in this toolkit made the work harder, note it for the user as a possible new skill.

@@ -1,6 +1,6 @@
 ---
 name: ui-critic
-description: Judge and improve a user interface the way a strict design lead would - open it in a real browser, grade it on design quality, originality, craft and function with hard pass marks, then drive fix rounds until it passes. Use when building or polishing a web UI, landing page, dashboard or app screen, when asked "make it look better", "does this look good", "review the design", or when generated UI looks generic.
+description: Judge and improve a user interface the way a strict design lead would: open it in a real browser, grade it on design quality, originality, craft and function with hard pass marks, then drive fix rounds until it passes. Use when building or polishing a web UI, landing page, dashboard or app screen, when asked "make it look better", "does this look good", "review the design", or when generated UI looks generic.
 ---
 
 # UI critic

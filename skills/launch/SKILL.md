@@ -1,6 +1,6 @@
 ---
 name: launch
-description: Make a project production-ready and prepare its deploy - score readiness from evidence (secrets, config, lockfiles, container, health check, CI, tests, migrations), fix the gaps, add the missing deploy setup in the project's own style, and write a release checklist with a rollback plan. Never deploys without the user's yes. Use when asked to ship, deploy, go live, release, "make it production ready", containerize, or before the first deploy of a project.
+description: Make a project production-ready and prepare its deploy: score readiness from evidence (secrets, config, lockfiles, container, health check, CI, tests, migrations), fix the gaps, add the missing deploy setup in the project's own style, and write a release checklist with a rollback plan. Never deploys without the user's yes. Use when asked to ship, deploy, go live, release, "make it production ready", containerize, or before the first deploy of a project.
 ---
 
 # Launch

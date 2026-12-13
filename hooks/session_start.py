@@ -59,6 +59,27 @@ def lessons(root: Path) -> list[str]:
     return [text for _, _, text in found[:MAX_LESSONS]]
 
 
+def brief_and_loop(root: Path) -> list[str]:
+    """Point at the grill-me brief and any loop that is still running."""
+    lines = []
+    if (root / ".luffy" / "brief.md").is_file():
+        lines.append(
+            "A project brief from grill-me exists at .luffy/brief.md. Read it before planning; "
+            "lines marked Assumed are guesses the user has not confirmed."
+        )
+    loop = root / ".luffy" / "loop.md"
+    if loop.is_file():
+        match = re.search(
+            r"^iteration:\s*(\d+).*?^max_iterations:\s*(\d+)", loop.read_text(encoding="utf-8"), re.M | re.S
+        )
+        where = f" (iteration {match[1]} of {match[2]})" if match else ""
+        lines.append(
+            f"A loop is active{where}; its prompt is in .luffy/loop.md. "
+            "Continue it, or stop it with the loop skill's `loop.py stop`."
+        )
+    return lines
+
+
 def main() -> int:
     try:
         payload = json.load(sys.stdin)
@@ -70,6 +91,7 @@ def main() -> int:
     status = profile_status(root)
     if status:
         lines.append(status)
+    lines.extend(brief_and_loop(root))
     for rel in HANDOFFS:
         if (root / rel).is_file():
             lines.append(

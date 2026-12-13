@@ -23,6 +23,18 @@ vet = load_module(SCRIPTS / "vet_repo.py")
         ("run this in gear 3rd", ["gear-3rd"]),
         ("find an mcp server for linear", ["daddy"]),
         ("do a security audit of the payments service", ["luffy", "security"]),
+        ("help: what does gear 4 do", ["help"]),
+        ("grill me about my app idea", ["grill-me", "plan"]),
+        ("CI is red on my PR", ["ci-fix", "verify"]),
+        ("is it safe to merge this?", ["blast-radius", "challenge"]),
+        ("try three designs for the cache", ["arena"]),
+        ("what did I get done this week", ["recall"]),
+        ("agents keep importing the db client directly", ["correct"]),
+        ("keep fixing until the tests pass", ["loop"]),
+        ("unslop the README", ["unslop"]),
+        ("remove slop from the generated code", ["deslop"]),
+        ("how does auth work here", ["explain"]),
+        ("how agent friendly is this repo", ["agent-ready"]),
     ],
 )
 def test_route_chains(request_text, expected):

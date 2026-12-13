@@ -29,10 +29,71 @@ STOPWORDS = {
 
 # Intent table: (pattern, chain of skills, why). Order inside a chain is the order to run them.
 INTENTS: list[tuple[str, list[str], str]] = [
+    (
+        r"^\s*help\b|\bwhich skill\b|\bwhat (does|do) (the )?(gear|skill|daddy|luffy|agent|hook)|\bwhat can (you|daddy)\b",
+        ["help"],
+        "a question about the toolkit",
+    ),
     (r"\bgear\s*(2|2nd|second|two)\b", ["gear-2nd"], "asked for Gear 2nd"),
     (r"\bgear\s*(3|3rd|third|three)\b", ["gear-3rd"], "asked for Gear 3rd"),
     (r"\bgear\s*(4|4th|fourth|four)\b", ["gear-4th"], "asked for Gear 4th"),
     (r"\bgear\s*(5|5th|fifth|five)\b", ["gear-5th"], "asked for Gear 5th"),
+    (
+        r"\bgrill me\b|\binterview me\b|\bask me (questions|everything)\b|\b(rough|vague) idea\b",
+        ["grill-me", "plan"],
+        "requirements need asking first",
+    ),
+    (
+        r"\bci\b.{0,30}\b(red|fail\w*|broken)\b|\b(build|checks?|pipeline|workflow)s? (is |are )?(red|failing|broken)\b"
+        r"|\bfix (the )?ci\b",
+        ["ci-fix", "verify"],
+        "CI is failing",
+    ),
+    (
+        r"\bblast radius\b|\bwhat (could|can|might|will) (this|it) break\b|\bsafe to (merge|ship|deploy)\b",
+        ["blast-radius", "challenge"],
+        "risk of a change",
+    ),
+    (r"\badversarial\b|\btry to break\b|\bchallenge (this|the|my)\b|\bred.?team\b", ["challenge"], "proof-only review"),
+    (
+        r"\barena\b|\bbest of \d|\btry (a few|several|multiple|two|three|\d+) (ways|approaches|designs|versions)"
+        r"|\bcompare approaches\b",
+        ["arena"],
+        "several attempts to compare",
+    ),
+    (
+        r"\bwhat did (i|we) (do|get done|ship|work on)\b|\brecap\b|\bstandup\b|\bwhere (did )?we (leave|left) off\b"
+        r"|\bwhat did we decide\b",
+        ["recall"],
+        "recovering context",
+    ),
+    (
+        r"\breflect\b|\bwhat did we learn\b|\bremember (this|that) for next time\b|\blessons? learned\b",
+        ["reflect"],
+        "saving lessons",
+    ),
+    (
+        r"\bkeeps? (making|doing|breaking|forgetting|adding|using)\b|\bsame mistake\b|\brepeated mistakes?\b"
+        r"|\bstop (doing|making) (this|that)\b",
+        ["correct"],
+        "a repeated mistake",
+    ),
+    (
+        r"\bsharpen\b|\bimprove (this|my) prompt\b|\bbetter prompt\b|\bwhat am i missing\b",
+        ["sharpen"],
+        "a deeper request",
+    ),
+    (
+        r"\bagent.?(ready|friendly)\b|\bready for (agents|claude|ai)\b|\bset (this|the) repo up for (claude|agents|ai)\b",
+        ["agent-ready"],
+        "agent readiness",
+    ),
+    (
+        r"\bloop\b|\buntil (it'?s |they )?(done|green|clean|pass\w*)\b|\buntil (all )?(the )?tests pass\b",
+        ["loop"],
+        "repeat until a finish line",
+    ),
+    (r"\b(unslop|ai.?sounding|sounds like ai|humani[sz]e)\b", ["unslop"], "AI-sounding prose"),
     (
         r"\b(bug|broken|crash|error|exception|fails?|failing|regression|doesn'?t work|not working|stack ?trace)\b",
         ["luffy", "debug", "verify"],
@@ -81,7 +142,16 @@ INTENTS: list[tuple[str, list[str], str]] = [
         ["luffy", "refactor", "verify"],
         "restructuring",
     ),
-    (r"\b(slop|ai.?sounding|humani[sz]e|sounds like ai|generated code)\b", ["deslop"], "removing slop"),
+    (
+        r"\b(deslop|slop|generated code)\b(?!.{0,20}\b(readme|docs?|prose|copy)\b)",
+        ["deslop"],
+        "removing slop from code",
+    ),
+    (
+        r"\bslop\b.{0,20}\b(readme|docs?|prose|copy)\b|\b(readme|docs?|prose|copy)\b.{0,20}\bslop\b",
+        ["unslop"],
+        "slop in prose",
+    ),
     (r"\b(commit|branch|rebase|squash|changelog entry|ship it|open a pr)\b", ["git-ship"], "shipping history"),
     (r"\b(readme|docs?|documentation|adr|api reference|architecture notes?)\b", ["luffy", "docs"], "documentation"),
     (
@@ -102,6 +172,12 @@ INTENTS: list[tuple[str, list[str], str]] = [
         r"\b(find|search for|is there) (a |an )?(library|package|tool|mcp|skill|repo|plugin)\b",
         ["daddy"],
         "finding an outside tool",
+    ),
+    (
+        r"\bhow does\b|\bwhy (is|does|was|did) (this|it|the)\b|\bwalk me through\b|\bteach me\b"
+        r"|\bwhere should (this|the|new) code go\b",
+        ["explain"],
+        "understanding code",
     ),
 ]
 

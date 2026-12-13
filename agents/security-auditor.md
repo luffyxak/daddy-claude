@@ -1,6 +1,6 @@
 ---
 name: security-auditor
-description: Verifies a single suspected vulnerability in code the user is authorized to assess - traces the input path, checks existing defenses, tries to demonstrate it, and rates severity from preconditions. Use for the verification step of the security skill, one candidate per run.
+description: Verifies a single suspected vulnerability in code the user is authorized to assess: traces the input path, checks existing defenses, tries to demonstrate it, and rates severity from preconditions. Use for the verification step of the security skill, one candidate per run.
 tools: Read, Grep, Glob, Bash
 ---
 

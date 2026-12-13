@@ -1,6 +1,6 @@
 ---
 name: gear-2nd
-description: Gear 2nd, the focused mode - one change in one area done cleanly in a single sitting, with the project profiled, the nearest code copied in shape, a failing test first, the full verify ladder and a slop scan before calling it done. Use when the user says "gear 2nd" or "gear 2", or for a bug fix or small feature that stays inside one module.
+description: Gear 2nd, the focused mode: one change in one area done cleanly in a single sitting, with the project profiled, the nearest code copied in shape, a failing test first, the full verify ladder and a slop scan before calling it done. Use when the user says "gear 2nd" or "gear 2", or for a bug fix or small feature that stays inside one module.
 ---
 
 # Gear 2nd: focused

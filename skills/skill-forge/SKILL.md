@@ -1,6 +1,6 @@
 ---
 name: skill-forge
-description: Create, improve and validate Agent Skills (SKILL.md folders) - capture a repeatable workflow as a skill, write a description that triggers at the right moments, keep the body lean with details in references, add scripts for deterministic steps, and test it. Use when asked to make a skill, turn a workflow into a skill, improve or debug a skill that does not trigger, or check skills before publishing.
+description: Create, improve and validate Agent Skills (SKILL.md folders): capture a repeatable workflow as a skill, write a description that triggers at the right moments, keep the body lean with details in references, add scripts for deterministic steps, and test it. Use when asked to make a skill, turn a workflow into a skill, improve or debug a skill that does not trigger, or check skills before publishing.
 ---
 
 # Skill forge
@@ -32,7 +32,7 @@ The folder name is the skill name: lowercase letters, digits and hyphens, up to 
 ```yaml
 ---
 name: my-skill
-description: <What it does> - <how, in a phrase>. Use when <the situations, phrasings and file types that should trigger it>.
+description: <What it does>: <how, in a phrase>. Use when <the situations, phrasings and file types that should trigger it>.
 ---
 ```
 

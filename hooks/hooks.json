@@ -1,5 +1,5 @@
 {
-  "description": "daddy-claude harness: block destructive shell commands, flag slop in edits, load project context at start, save git state before compaction.",
+  "description": "daddy-claude harness: block destructive shell commands, flag slop in edits, load project context at start, save git state before compaction, keep an active loop going until its finish line.",
   "hooks": {
     "PreToolUse": [
       {
@@ -43,6 +43,17 @@
             "type": "command",
             "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/pre_compact.py\"",
             "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/loop.py\"",
+            "timeout": 10
           }
         ]
       }

@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Write a handoff note so a fresh session, a teammate or your future self can continue the work without re-reading the conversation - state, decisions, dead ends, exact next step. Use when the context is filling up, before a break, before compacting or clearing, when switching tasks, when asked to "write a handoff", "save progress", "summarize where we are", or when resuming work from an earlier note.
+description: Write a handoff note so a fresh session, a teammate or your future self can continue the work without re-reading the conversation: state, decisions, dead ends, exact next step. Use when the context is filling up, before a break, before compacting or clearing, when switching tasks, when asked to "write a handoff", "save progress", "summarize where we are", or when resuming work from an earlier note.
 ---
 
 # Handoff

@@ -10,6 +10,8 @@ python -m pytest -q
 ruff check . && ruff format --check .
 python skills/skill-forge/scripts/validate.py skills
 python skills/luffy/scripts/slop.py --base main
+python skills/unslop/scripts/unslop.py README.md docs skills/*/SKILL.md --min-level warn
+python skills/help/scripts/explain.py --check
 ```
 
 ## Adding a skill
@@ -19,6 +21,8 @@ python skills/luffy/scripts/slop.py --base main
 3. Keep the body under 500 lines. Put long detail in `references/` and deterministic steps in `scripts/` (standard library only).
 4. Add tests for any script.
 5. Add a row to the skills table in `README.md` and to `skills/daddy/references/catalog.md`, and a router intent in `skills/daddy/scripts/route.py` if common requests should reach it.
+6. Put the skill in a group in `skills/help/scripts/explain.py` and add two or three example prompts to `skills/help/references/examples.md`. The test suite fails without both.
+7. Write the text so `unslop.py` finds nothing at warn level: no dashes as punctuation, no stock AI words, sentence-case headings.
 
 ## Changing Luffy's rules or the slop scanner
 
