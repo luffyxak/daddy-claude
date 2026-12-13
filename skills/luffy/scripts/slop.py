@@ -153,10 +153,10 @@ RULES = [
         "error",
         "stub left where an implementation should be",
         r(
-            r"(raise NotImplementedError|throw new Error\(\s*['\"`]not implemented|unimplemented!\(|todo!\(|panic\(\s*\"not implemented)",
+            r"(raise NotImplementedError|throw new Error\(\s*['\"`]not implemented|unimplemented!\(|todo!\(|panic\(\s*\"not implemented)",  # slop: ignore
             re.I,
         ),
-    ),  # slop: ignore
+    ),
     Rule(
         "S012",
         "error",
@@ -247,11 +247,11 @@ RULES = [
         "warn",
         "suppression without a reason",
         r(
-            r"(@ts-ignore|@ts-nocheck|eslint-disable(-next-line)?\s*$|#\s*type:\s*ignore\s*$|#\s*noqa\s*$|//\s*nolint\s*$)"
+            r"(@ts-ignore|@ts-nocheck|eslint-disable(-next-line)?\s*$|#\s*type:\s*ignore\s*$|#\s*noqa\s*$|//\s*nolint\s*$)"  # slop: ignore
         ),
         None,
         "any",
-    ),  # slop: ignore
+    ),
     Rule("S045", "info", "error discarded", r(r"^\s*_\s*=\s*err\b"), {".go"}),
     # Secrets
     Rule(

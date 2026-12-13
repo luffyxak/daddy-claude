@@ -1,6 +1,6 @@
 # Working on daddy-claude
 
-This repository is a toolkit of Agent Skills, subagents and hooks. Python is used only for the scripts, which must stay standard-library only and run on Python 3.9+.
+This repository is a toolkit of Agent Skills, subagents and hooks. Python is used only for the scripts, which must stay standard-library only and run on Python 3.10+.
 
 ## Commands
 

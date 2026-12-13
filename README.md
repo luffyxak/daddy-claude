@@ -11,7 +11,7 @@
 <p align="center">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <img alt="15 skills" src="https://img.shields.io/badge/skills-15-orange.svg">
-  <img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-informational.svg">
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-informational.svg">
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-success.svg">
 </p>
 
@@ -68,7 +68,7 @@ scripts/install.sh --agents        # ~/.agents/skills (shared location some tool
 scripts/install.sh --only luffy,verify,review
 ```
 
-Python 3.9 or newer is needed for the scripts. The skills themselves are just text.
+Python 3.10 or newer is needed for the scripts. The skills themselves are just text.
 
 ## Luffy
 
@@ -258,7 +258,7 @@ ruff check . && ruff format --check .
 python skills/skill-forge/scripts/validate.py skills  # every skill passes with no warnings
 ```
 
-CI runs these on Python 3.9, 3.11 and 3.13 on Linux and on macOS, and scans the toolkit with its own slop scanner. See [CONTRIBUTING.md](CONTRIBUTING.md) to add a skill or a rule.
+CI runs these on Python 3.10, 3.12 and 3.13 on Linux and on macOS, and scans the toolkit with its own slop scanner. See [CONTRIBUTING.md](CONTRIBUTING.md) to add a skill or a rule.
 
 ## Credits and license
 
