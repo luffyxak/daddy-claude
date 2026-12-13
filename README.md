@@ -488,9 +488,7 @@ CI runs these on Python 3.10, 3.12 and 3.13 on Linux and on macOS, and scans the
 
 <img src="assets/divider.svg" alt="" width="100%">
 
-## Credits and license
-
-The code, skills and docs were written for this project, and the design learned from public work by others, credited in [CREDITS.md](CREDITS.md). The title animation and icon are fan art supplied by the repository owner. They are not original to this project, and their rights stay with their owners.
+## License
 
 Daddy Claude is an independent community project. It is not affiliated with or endorsed by Anthropic.
 
