@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# Working folders the skills create inside a project
+.luffy/
+.daddy/
+.marathon/
+SECURITY-REVIEW/

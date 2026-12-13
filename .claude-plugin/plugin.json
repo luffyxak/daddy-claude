@@ -1,0 +1,13 @@
+{
+  "name": "daddy-claude",
+  "version": "1.0.0",
+  "description": "Skills, agents and hooks for coding agents: Luffy project adaptation and slop control, long-run planner/builder/evaluator loops, verification, review, security, TDD and more.",
+  "author": {
+    "name": "luffyxak",
+    "url": "https://github.com/luffyxak"
+  },
+  "homepage": "https://github.com/luffyxak/daddy-claude",
+  "repository": "https://github.com/luffyxak/daddy-claude",
+  "license": "MIT",
+  "keywords": ["skills", "agents", "hooks", "code-quality", "harness"]
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Daddy Claude</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="1" stop-color="#1f2a44"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#f97316"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g transform="translate(-22 0)">
+  <path d="M150 112 H262 C366 112 424 172 424 256 C424 340 366 400 262 400 H150 Z"
+        fill="none" stroke="url(#mark)" stroke-width="40" stroke-linejoin="round"/>
+  <path d="M206 206 L262 256 L206 306" fill="none" stroke="#f8fafc" stroke-width="30"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M286 312 H344" stroke="#f8fafc" stroke-width="30" stroke-linecap="round"/>
+  <circle cx="150" cy="112" r="26" fill="#fde68a"/>
+  <circle cx="150" cy="400" r="26" fill="#fde68a"/>
+  </g>
+</svg>
