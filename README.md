@@ -1,28 +1,32 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Daddy Claude: learns any codebase, picks the right skills, tests it, secures it, and gets it ready to ship" width="100%">
+  <img src="assets/hero.webp" alt="Title animation: a straw-hat figure sits under a glowing sun, powers up, and the words Daddy Claude light up in fire" width="100%">
 </p>
 
 <p align="center">
-  <a href="https://github.com/luffyxak/daddy-claude/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/luffyxak/daddy-claude/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
-  <img alt="37 skills" src="https://img.shields.io/badge/skills-37-orange.svg">
-  <img alt="5 agents" src="https://img.shields.io/badge/agents-5-orange.svg">
-  <img alt="5 hooks" src="https://img.shields.io/badge/hooks-5-orange.svg">
-  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-informational.svg">
-  <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-success.svg">
+  <img src="assets/tagline.svg" alt="Learns any codebase and picks the right skills. Tests it, secures it, and gets it ready to ship." width="100%">
 </p>
 
 <p align="center">
-  <a href="#quick-start">Quick start</a> ·
-  <a href="docs/GUIDE.md">Guide</a> ·
-  <a href="#what-you-can-ask">What you can ask</a> ·
-  <a href="#the-gears">The gears</a> ·
-  <a href="#luffy">Luffy</a> ·
-  <a href="#test-security-and-launch-plans-for-your-project">Test, security, launch</a> ·
-  <a href="#every-skill">Every skill</a>
+  <a href="https://github.com/luffyxak/daddy-claude/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/luffyxak/daddy-claude/ci.yml?branch=main&label=CI&color=8b7cf6&labelColor=12103a&style=for-the-badge"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-8b7cf6?labelColor=12103a&style=for-the-badge"></a>
+  <img alt="37 skills" src="https://img.shields.io/badge/skills-37-ff7a1a?labelColor=12103a&style=for-the-badge">
+  <img alt="5 agents" src="https://img.shields.io/badge/agents-5-ff7a1a?labelColor=12103a&style=for-the-badge">
+  <img alt="5 hooks" src="https://img.shields.io/badge/hooks-5-ff7a1a?labelColor=12103a&style=for-the-badge">
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-fbbf24?labelColor=12103a&style=for-the-badge">
+  <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-fbbf24?labelColor=12103a&style=for-the-badge">
 </p>
 
----
+<p align="center">
+  <a href="#quick-start"><b>Quick start</b></a> ·
+  <a href="docs/GUIDE.md"><b>Guide</b></a> ·
+  <a href="#what-you-can-ask"><b>What you can ask</b></a> ·
+  <a href="#the-gears"><b>The gears</b></a> ·
+  <a href="#luffy"><b>Luffy</b></a> ·
+  <a href="#test-security-and-launch-plans-for-your-project"><b>Test, security, launch</b></a> ·
+  <a href="#every-skill"><b>Every skill</b></a>
+</p>
+
+<img src="assets/divider.svg" alt="" width="100%">
 
 Daddy Claude is one plugin for the whole coding job. Ask for anything, from "fix this bug" to "build me the app", and it works out what kind of work it is, how much rigor it deserves and which skills to run in which order. It learns each project before touching it, plans and runs the tests that project actually needs, checks its security, gets it ready to deploy, and keeps notes so it is better at your project the next time.
 
@@ -31,6 +35,8 @@ Daddy Claude is one plugin for the whole coding job. Ask for anything, from "fix
   <br>
   <sub>An abridged session on a sample Express + Prisma API. The chain, test layers, scanner list and scorecards are the toolkit's real output for that project.</sub>
 </p>
+
+<img src="assets/divider.svg" alt="" width="100%">
 
 ## Why it exists
 
@@ -46,6 +52,8 @@ Coding agents are fast and still fail in familiar ways. They write in a style no
 - **It explains itself.** Say "help" for every skill with example prompts, or "help: what does gear-4th do" for one.
 
 Everything is plain Markdown and standard-library Python. Nothing to install beyond copying files, and nothing phones home.
+
+<img src="assets/divider.svg" alt="" width="100%">
 
 ## Quick start
 
@@ -77,6 +85,8 @@ scripts/install.sh --only daddy,luffy,test-plan,security,launch
 
 Python 3.10 or newer runs the scripts. `test-plan` reads the project through `luffy`, so install them together.
 
+<img src="assets/divider.svg" alt="" width="100%">
+
 ## What you can ask
 
 | You say | What runs |
@@ -89,7 +99,6 @@ Python 3.10 or newer runs the scripts. `test-plan` reads the project through `lu
 | "Run this in Gear 4th" | gear-4th (a multi-session build loop) |
 | "Build me an invoicing app" | gear-5th (idea to a deploy-ready release candidate) |
 | "Is there an MCP server for Linear?" | daddy: search, vet, propose, install on your yes |
-
 | "Grill me about my app idea first" | grill-me → plan |
 | "CI is red on my PR" | ci-fix → verify |
 | "Is it safe to merge this?" | blast-radius → challenge |
@@ -101,9 +110,12 @@ Python 3.10 or newer runs the scripts. `test-plan` reads the project through `lu
 
 You can also name any skill directly: "use the security skill on the payments service". New to the toolkit? The [guide](docs/GUIDE.md) walks through a first session.
 
+<img src="assets/divider.svg" alt="" width="100%">
+
 ## How it works
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#16124a','primaryTextColor':'#fff7e6','primaryBorderColor':'#8b7cf6','lineColor':'#ff7a1a','secondaryColor':'#2a1f6b','tertiaryColor':'#0d0b24','fontFamily':'-apple-system, Segoe UI, Helvetica, Arial, sans-serif'}}}%%
 flowchart LR
     ask([Your request]) --> daddy{daddy router}
     daddy -.->|vague| grill[grill-me: brief]
@@ -124,14 +136,15 @@ flowchart LR
 
 Hooks run underneath all of it: a guard blocks destructive shell commands, the slop scanner checks every edit, the session-start hook loads the project profile, brief and lessons, a pre-compact hook saves state before the context is trimmed, and during a `loop` a stop hook keeps the work going until its finish line.
 
+<img src="assets/divider.svg" alt="" width="100%">
+
 ## The gears
 
 Gears set how much planning, testing and independent checking a piece of work gets. Each gear keeps everything from the one below and adds specific steps, listed here, so you can see exactly what you get for the extra time. `daddy` picks a gear from the risk and size of the work, and you can always name one.
 
-```mermaid
-flowchart LR
-    g2["Gear 2nd<br/>focused"] --> g3["Gear 3rd<br/>reviewed"] --> g4["Gear 4th<br/>marathon"] --> g5["Gear 5th<br/>release"]
-```
+<p align="center">
+  <img src="assets/gears.svg" alt="Gear 2nd, focused. Gear 3rd, reviewed. Gear 4th, marathon. Gear 5th, release. Each gear keeps everything from the one below." width="100%">
+</p>
 
 | | Gear 2nd | Gear 3rd | Gear 4th | Gear 5th |
 |---|---|---|---|---|
@@ -155,6 +168,8 @@ flowchart LR
 | Stops for you at | nothing extra | risky plans | spec, scope changes, anything external | assumptions, spec and stack, before deploy |
 
 No gear deploys, publishes or spends money on its own. Gear 5th is the most thorough, and its final report still lists what was not tested and why.
+
+<img src="assets/divider.svg" alt="" width="100%">
 
 ## Luffy
 
@@ -256,6 +271,8 @@ python3 skills/luffy/scripts/learn.py add "Owner wants one commit per feature" -
 
 Repeats bump a count instead of adding a line, the list is capped at 60, and the session-start hook shows the most-confirmed ones every time a session opens. The same hook refreshes a stale profile when manifests or CI change (`DADDY_AUTOREFRESH=off` to disable). Lessons only change files inside your project; the toolkit's own skills never rewrite themselves.
 
+<img src="assets/divider.svg" alt="" width="100%">
+
 ## Test, security and launch plans for your project
 
 These three skills are built to be specific to the project in front of them, not generic checklists.
@@ -294,6 +311,8 @@ python3 skills/launch/scripts/ready.py .
 
 It checks secrets and config, lockfiles and runtime pins, the container (pinned base, non-root user, `.dockerignore`), health checks, migrations, CI, tests and README. The skill then closes the gaps in the project's style, adds a deploy setup if there is none ([patterns per stack](skills/launch/references/deploy.md)), and writes `docs/release.md` with verification and rollback steps. Deploying waits for your yes.
 
+<img src="assets/divider.svg" alt="" width="100%">
+
 ## Finding what is not installed
 
 When a request needs something this toolkit does not have, `daddy` looks in order: what is already in the session and the project, the official package for the service, then skill collections, MCP registries, package registries and GitHub. Every outside candidate is vetted before it is proposed:
@@ -303,6 +322,8 @@ python3 skills/daddy/scripts/vet_repo.py owner/repo
 ```
 
 The score weighs recent activity, adoption, license and maintenance, and lists blockers such as an archived repo or no license. The agent also reads what the code runs and can access. You get one to three options with the trade-offs, and nothing is installed or run until you say yes.
+
+<img src="assets/divider.svg" alt="" width="100%">
 
 ## Every skill
 
@@ -385,6 +406,8 @@ The score weighs recent activity, adoption, license and maintenance, and lists b
 
 Skills load only when their description matches the task, so having all of them installed costs a few lines of context until one is needed. The full map, with agents, hooks and common chains, is in the [catalog](skills/daddy/references/catalog.md).
 
+<img src="assets/divider.svg" alt="" width="100%">
+
 ## Agents and hooks
 
 ### Subagents
@@ -411,6 +434,8 @@ The agent that builds something is the wrong one to judge it. Each judge works i
 
 All hooks exit cleanly on unexpected input, so they cannot wedge a session.
 
+<img src="assets/divider.svg" alt="" width="100%">
+
 ## Configuration
 
 | Variable | Values | Effect |
@@ -422,13 +447,15 @@ All hooks exit cleanly on unexpected input, so they cannot wedge a session.
 
 Working files the skills create in your project (`.luffy/`, `.daddy/`, `.marathon/`, `SECURITY-REVIEW/`) stay out of commits through `.git/info/exclude` unless you choose to share them. The test plan and release checklist go in `docs/` because they are meant to be kept.
 
+<img src="assets/divider.svg" alt="" width="100%">
+
 ## Repository layout
 
 ```text
 daddy-claude/
 ├── .claude-plugin/     plugin.json and marketplace.json
 ├── agents/             planner, evaluator, reviewer, security-auditor, critic
-├── assets/             icon, banner, demo, social preview
+├── assets/             hero animation, icon, tagline, gears, divider, demo, social preview
 ├── hooks/              hooks.json and the hook scripts
 ├── scripts/install.sh  copy skills into any skills directory
 ├── docs/GUIDE.md       a first session, step by step
@@ -445,6 +472,8 @@ daddy-claude/
 └── tests/              pytest suite and sample projects
 ```
 
+<img src="assets/divider.svg" alt="" width="100%">
+
 ## Development
 
 ```bash
@@ -457,10 +486,18 @@ python skills/help/scripts/explain.py --check         # every skill has a group 
 
 CI runs these on Python 3.10, 3.12 and 3.13 on Linux and on macOS, and scans the toolkit with its own slop scanner and the docs with its own prose scanner. See [CONTRIBUTING.md](CONTRIBUTING.md) to add a skill or a rule.
 
+<img src="assets/divider.svg" alt="" width="100%">
+
 ## Credits and license
 
-Every file here was written for this project. The design learned from public work by others, credited in [CREDITS.md](CREDITS.md).
+The code, skills and docs were written for this project, and the design learned from public work by others, credited in [CREDITS.md](CREDITS.md). The title animation and icon are fan art supplied by the repository owner. They are not original to this project, and their rights stay with their owners.
 
 Daddy Claude is an independent community project. It is not affiliated with or endorsed by Anthropic.
 
 Released under the [MIT License](LICENSE).
+
+<p align="center">
+  <img src="assets/icon-256.png" alt="Daddy Claude icon: a straw-hat figure sitting on a cliff under a glowing sun" width="128">
+  <br>
+  <sub>Made by <a href="https://github.com/luffyxak">luffyxak</a></sub>
+</p>
