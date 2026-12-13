@@ -22,7 +22,7 @@ jobs:
       - name: Validate skills
         run: python skills/skill-forge/scripts/validate.py skills
       - name: Scan the toolkit with its own slop scanner
-        run: python skills/luffy/scripts/slop.py skills/*/scripts/*.py hooks/*.py tests/*.py --min-level info
+        run: python skills/luffy/scripts/slop.py skills/*/scripts/*.py hooks/*.py tests/*.py skills/*/SKILL.md skills/*/references/*.md agents/*.md README.md --min-level info
 
   test:
     runs-on: ${{ matrix.os }}

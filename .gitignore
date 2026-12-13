@@ -9,3 +9,6 @@ __pycache__/
 .daddy/
 .marathon/
 SECURITY-REVIEW/
+.env
+.env.*
+!.env.example

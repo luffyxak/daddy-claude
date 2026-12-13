@@ -83,4 +83,29 @@ def test_session_start_reports_profile_and_handoff(git_repo):
 
     (git_repo / "package.json").write_text('{"name": "demo"}\n')
     run_git(git_repo, "add", "package.json")
-    assert "changed since it was written" in run_script(start, stdin=event).stdout
+    assert "was refreshed" in run_script(start, stdin=event).stdout
+
+
+def test_session_start_shows_lessons(tmp_path):
+    (tmp_path / ".luffy").mkdir()
+    (tmp_path / ".luffy" / "lessons.md").write_text(
+        "# Lessons\n\n"
+        "- [command] Use make test, not pytest directly (seen 4, last 2026-12-01)\n"
+        "- [gotcha] Seed data needs TZ=UTC (seen 1, last 2026-12-02)\n"
+    )
+    result = run_script(HOOKS / "session_start.py", stdin=json.dumps({"cwd": str(tmp_path)}))
+    assert result.returncode == 0
+    lines = result.stdout.splitlines()
+    first = next(i for i, line in enumerate(lines) if "Use make test" in line)
+    second = next(i for i, line in enumerate(lines) if "TZ=UTC" in line)
+    assert first < second
+
+
+def test_session_start_refreshes_stale_profile(fixture_project):
+    project = fixture_project("python-app")
+    assert run_script(DETECT, str(project), "--write").returncode == 0
+    with (project / "pyproject.toml").open("a") as manifest:
+        manifest.write("\n# changed\n")
+    result = run_script(HOOKS / "session_start.py", stdin=json.dumps({"cwd": str(project)}))
+    assert "was refreshed" in result.stdout
+    assert run_script(DETECT, str(project), "--check").returncode == 0

@@ -7,13 +7,14 @@ description: Adapt to any codebase before touching it, then keep every change cl
 
 Work in someone else's codebase the way a careful senior maintainer would: learn how it is built, change it in its own idiom, prove the change works, and leave nothing behind that a reviewer would have to clean up.
 
-Luffy has three parts:
+Luffy has four parts:
 
 1. **Profile**: a measured snapshot of the project (`scripts/detect.py`) plus your judgment after reading the code, saved to `.luffy/profile.md`.
 2. **Rules L1 to L14**: what a clean change looks like here, each with the check that enforces it.
 3. **Finish line**: the project's own commands, the slop scanner (`scripts/slop.py`) and a self-review against the rules.
+4. **Lessons**: what this project taught you, kept in `.luffy/lessons.md` (`scripts/learn.py`) and shown at the start of every session.
 
-Script paths below are relative to this skill's folder. Both scripts use only the Python standard library.
+Script paths below are relative to this skill's folder. The scripts use only the Python standard library.
 
 ## 1. Profile the project
 
@@ -103,6 +104,24 @@ Followed: <the analog file(s) you matched>
 Verified: <each command you ran and its result>
 Not verified: <anything you could not run or check, or "nothing">
 ```
+
+## 5. Learn from the session
+
+Luffy gets better at each project by keeping that project's lessons in `.luffy/lessons.md`, next to the profile. The SessionStart hook shows them at the start of every session, so the next session starts where this one ended.
+
+Before you finish, record anything the next session should not have to rediscover:
+
+```bash
+python3 <skill-dir>/scripts/learn.py add "Integration tests need docker compose up db first" --kind command
+python3 <skill-dir>/scripts/learn.py add "Do not import from app.internal outside app/" --kind avoid
+python3 <skill-dir>/scripts/learn.py add "Owner wants one commit per feature, squashed" --kind preference
+```
+
+Kinds: `do`, `avoid`, `command`, `gotcha`, `preference`. Good lessons are specific, checkable and cost someone time to learn: a command that differs from the obvious one, a test that is flaky for a known reason, a reviewer's correction, a convention the profile could not measure. Skip anything already in the profile, the README or the agent docs.
+
+A repeat of a known lesson bumps its count instead of adding a line, and the list is capped at 60 (least-seen go first). When a lesson turns out wrong, delete its line. When a correction comes from the user, record it as a `preference` and follow it from then on.
+
+Lessons only ever change files inside the project. This toolkit's own skills never rewrite themselves; improvements to a skill go through a normal change (see `skill-forge`).
 
 ## When the project gives you nothing
 

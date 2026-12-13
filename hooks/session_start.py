@@ -8,32 +8,55 @@ when there is nothing to say. Never fails the session.
 from __future__ import annotations
 
 import json
+import os
+import re
 import subprocess
 import sys
 from pathlib import Path
 
 DETECT = Path(__file__).resolve().parent.parent / "skills" / "luffy" / "scripts" / "detect.py"
+MAX_LESSONS = 15
+LESSON = re.compile(r"^- \[(?P<kind>\w+)\] (?P<text>.+?) \(seen (?P<seen>\d+), last (?P<last>[\d-]+)\)")
 HANDOFFS = (".marathon/handoff.md", ".daddy/handoff.md", ".daddy/handoff-auto.md")
 
 
 def profile_status(root: Path) -> str | None:
+    """Report the profile, refreshing it in place when manifests or CI changed since it was written."""
     if not (root / ".luffy" / "profile.md").is_file():
         return None
     try:
-        result = subprocess.run(
-            [sys.executable, str(DETECT), str(root), "--check"],
-            capture_output=True,
-            text=True,
-            timeout=10,
-        )
+        check = subprocess.run([sys.executable, str(DETECT), str(root), "--check"], capture_output=True, timeout=10)
+        if check.returncode == 0:
+            return "This project has a current Luffy profile at .luffy/profile.md. Read it before changing code."
+        if os.environ.get("DADDY_AUTOREFRESH", "on") != "off":
+            refresh = subprocess.run(
+                [sys.executable, str(DETECT), str(root), "--write"], capture_output=True, timeout=20
+            )
+            if refresh.returncode == 0:
+                return (
+                    "The Luffy profile at .luffy/profile.md was refreshed because manifests or CI changed. "
+                    "Read it, and check that its Judgment section still holds."
+                )
     except (OSError, subprocess.TimeoutExpired):
         return "This project has a Luffy profile at .luffy/profile.md. Read it before changing code."
-    if result.returncode == 0:
-        return "This project has a current Luffy profile at .luffy/profile.md. Read it before changing code."
     return (
         "This project has a Luffy profile at .luffy/profile.md, but manifests or CI changed since it was written. "
         "Refresh it with the luffy skill before relying on it."
     )
+
+
+def lessons(root: Path) -> list[str]:
+    """The most-confirmed lessons from .luffy/lessons.md, so the session starts with them."""
+    target = root / ".luffy" / "lessons.md"
+    if not target.is_file():
+        return []
+    found = []
+    for line in target.read_text(encoding="utf-8").splitlines():
+        match = LESSON.match(line)
+        if match:
+            found.append((int(match["seen"]), match["last"], f"[{match['kind']}] {match['text']}"))
+    found.sort(reverse=True)
+    return [text for _, _, text in found[:MAX_LESSONS]]
 
 
 def main() -> int:
@@ -53,6 +76,11 @@ def main() -> int:
                 f"A handoff note exists at {rel}. Read it and check it against git before continuing earlier work."
             )
             break
+    learned = lessons(root)
+    if learned:
+        lines.append(
+            "Lessons from earlier sessions in this project (.luffy/lessons.md):\n  - " + "\n  - ".join(learned)
+        )
     if lines:
         print("daddy-claude:\n- " + "\n- ".join(lines))
     return 0

@@ -62,3 +62,12 @@ def test_agent_references_in_skills_exist():
     for skill in (REPO / "skills").glob("*/SKILL.md"):
         for ref in re.findall(r"agents/([a-z-]+)\.md", skill.read_text()):
             assert (REPO / "agents" / f"{ref}.md").is_file(), f"{skill.parent.name} -> {ref}"
+
+
+def test_catalog_lists_every_skill_and_agent():
+    catalog = (REPO / "skills" / "daddy" / "references" / "catalog.md").read_text()
+    for skill in (REPO / "skills").iterdir():
+        if (skill / "SKILL.md").is_file():
+            assert f"`{skill.name}`" in catalog, skill.name
+    for agent in (REPO / "agents").glob("*.md"):
+        assert f"`{agent.stem}`" in catalog, agent.stem

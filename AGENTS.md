@@ -26,5 +26,5 @@ CI runs all of these. Run them before calling a change done.
 
 - Follow the `luffy` skill on this repo too: match the existing style, keep diffs small, no dead code, no narration comments.
 - A new slop rule needs a firing test and a clean-code test in `tests/test_slop.py`, and must not fire on this repository (CI scans it).
-- A new skill must pass `validate.py` with no warnings and be added to the table in `README.md`.
+- A new skill must pass `validate.py` with no warnings and be added to the table in `README.md` and to `skills/daddy/references/catalog.md` (a test checks the catalog). Add a router intent in `skills/daddy/scripts/route.py` if common requests should reach it.
 - Write skill text in plain, direct language. Explain why a step matters instead of shouting rules.

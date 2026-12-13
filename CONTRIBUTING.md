@@ -18,7 +18,7 @@ python skills/luffy/scripts/slop.py --base main
 2. Create `skills/<name>/SKILL.md` with `name` (matching the folder) and a `description` that says what it does and when to use it.
 3. Keep the body under 500 lines. Put long detail in `references/` and deterministic steps in `scripts/` (standard library only).
 4. Add tests for any script.
-5. Add a row to the skills table in `README.md`.
+5. Add a row to the skills table in `README.md` and to `skills/daddy/references/catalog.md`, and a router intent in `skills/daddy/scripts/route.py` if common requests should reach it.
 
 ## Changing Luffy's rules or the slop scanner
 

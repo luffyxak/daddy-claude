@@ -1,44 +1,47 @@
 <p align="center">
-  <img src="assets/icon.png" alt="Daddy Claude" width="128" height="128">
-</p>
-
-<h1 align="center">Daddy Claude</h1>
-
-<p align="center">
-  Skills, subagents and hooks that make coding agents learn your codebase first and leave it cleaner than they found it.
+  <img src="assets/banner.svg" alt="Daddy Claude: learns any codebase, picks the right skills, tests it, secures it, and gets it ready to ship" width="100%">
 </p>
 
 <p align="center">
+  <a href="https://github.com/luffyxak/daddy-claude/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/luffyxak/daddy-claude/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
-  <img alt="15 skills" src="https://img.shields.io/badge/skills-15-orange.svg">
+  <img alt="23 skills" src="https://img.shields.io/badge/skills-23-orange.svg">
+  <img alt="5 agents" src="https://img.shields.io/badge/agents-5-orange.svg">
+  <img alt="4 hooks" src="https://img.shields.io/badge/hooks-4-orange.svg">
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-informational.svg">
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-success.svg">
 </p>
 
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#what-you-can-ask">What you can ask</a> ·
+  <a href="#the-gears">The gears</a> ·
+  <a href="#luffy">Luffy</a> ·
+  <a href="#test-security-and-launch-plans-for-your-project">Test, security, launch</a> ·
+  <a href="#every-skill">Every skill</a>
+</p>
+
 ---
 
-Coding agents are fast, and they are bad at two things: fitting into a codebase they have never seen, and knowing when they are actually done. The result is familiar. Code in a style nobody on the team uses, a new helper that duplicates an old one, `# Added error handling` comments, an `except: pass` that makes the test go green, and a cheerful "all done" with nothing run.
+Daddy Claude is one plugin for the whole coding job. Ask for anything, from "fix this bug" to "build me the app", and it works out what kind of work it is, how much rigor it deserves and which skills to run in which order. It learns each project before touching it, plans and runs the tests that project actually needs, checks its security, gets it ready to deploy, and keeps notes so it is better at your project the next time.
 
-Daddy Claude is a toolkit that goes after those failures directly:
+<p align="center">
+  <img src="assets/demo.svg" alt="A session where Daddy Claude checks whether a sample Express and Prisma API is ready for production, fixes the gaps and reports it ready" width="900">
+  <br>
+  <sub>An abridged session on a sample Express + Prisma API. The chain, test layers, scanner list and scorecards are the toolkit's real output for that project.</sub>
+</p>
 
-- **Luffy**, the flagship skill, profiles any repository (stack, commands, layout, measured conventions, CI gates, git habits), writes it down, and holds every change to 14 rules backed by a scanner that catches 30 kinds of slop.
-- **14 more skills** for the rest of the job: planning, long multi-session builds, verifying, debugging, reviewing, security, TDD, refactoring, docs, shipping, handoffs, UI critique and writing new skills.
-- **5 subagents** that give the skills a second opinion: a planner, a skeptical evaluator, a reviewer, a security auditor and a critic that tries to disprove findings.
-- **4 hooks** that run without being asked: block destructive shell commands, flag slop the moment it is written, load project context at session start, and save git state before the context is compacted.
+## Why it exists
+
+Coding agents are fast and still fail in familiar ways. They write in a style nobody on the team uses, add a helper that duplicates an old one, leave `# Added error handling` comments, make a test pass with `except: pass`, skip the tests that matter, and announce "all done" with nothing run. Daddy Claude goes after each of those directly:
+
+- **It picks the work for you.** The `daddy` router maps any request to a chain of skills and a gear. If nothing installed fits, it searches for a well-maintained outside skill, MCP server or library, vets it, and proposes it. Nothing outside is installed without your yes.
+- **It fits into your codebase.** `luffy` measures the project (stack, commands, layout, conventions, CI gates) and holds every change to 14 rules backed by a 30-rule slop scanner.
+- **It tests what your project needs.** `test-plan` decides which test layers apply to this project, writes the plan, builds the missing tests and runs them.
+- **It checks security and deploy readiness.** `security` runs the scanners that fit your lockfiles and then a threat-modelled manual review. `launch` scores readiness from evidence and closes the gaps.
+- **It gets better at your project.** Lessons from each session are saved in the project and shown at the start of the next one.
 
 Everything is plain Markdown and standard-library Python. Nothing to install beyond copying files, and nothing phones home.
-
-## Contents
-
-- [Quick start](#quick-start)
-- [Luffy](#luffy)
-- [The skills](#the-skills)
-- [The harness: agents and hooks](#the-harness-agents-and-hooks)
-- [Long builds with marathon](#long-builds-with-marathon)
-- [Configuration](#configuration)
-- [Repository layout](#repository-layout)
-- [Development](#development)
-- [Credits and license](#credits-and-license)
 
 ## Quick start
 
@@ -49,15 +52,15 @@ Everything is plain Markdown and standard-library Python. Nothing to install bey
 /plugin install daddy-claude@daddy-claude
 ```
 
-Restart Claude Code, then try:
+Restart Claude Code, then just ask:
 
 ```text
-Use luffy to learn this project, then add a /health endpoint.
+daddy, is this project ready for production?
 ```
 
 ### Skills only, for any agent that reads Agent Skills
 
-The skills use the open Agent Skills layout (a folder with a `SKILL.md`), so they also work in other tools that read that format.
+The skills use the open Agent Skills layout (a folder with a `SKILL.md`), so other tools that read that format can use them too.
 
 ```bash
 git clone https://github.com/luffyxak/daddy-claude
@@ -65,16 +68,81 @@ cd daddy-claude
 scripts/install.sh                 # ~/.claude/skills (all projects)
 scripts/install.sh --project       # ./.claude/skills (current project only)
 scripts/install.sh --agents        # ~/.agents/skills (shared location some tools read)
-scripts/install.sh --only luffy,verify,review
+scripts/install.sh --only daddy,luffy,test-plan,security,launch
 ```
 
-Python 3.10 or newer is needed for the scripts. The skills themselves are just text.
+Python 3.10 or newer runs the scripts. `test-plan` reads the project through `luffy`, so install them together.
+
+## What you can ask
+
+| You say | What runs |
+|---|---|
+| "Fix the login bug where users get logged out" | luffy → debug → verify → git-ship |
+| "Add CSV export to the reports page" | luffy → plan → tdd → verify → review → git-ship |
+| "Plan all the tests this project needs and run them" | luffy → test-plan |
+| "Is this ready for production?" | luffy → test-plan → security → launch |
+| "Checkout is slow" | luffy → perf → verify |
+| "Run this in Gear 4th" | gear-4th (a multi-session build loop) |
+| "Build me an invoicing app" | gear-5th (idea to a deploy-ready release candidate) |
+| "Is there an MCP server for Linear?" | daddy: search, vet, propose, install on your yes |
+
+You can also name any skill directly: "use the security skill on the payments service".
+
+## How it works
+
+```mermaid
+flowchart LR
+    ask([Your request]) --> daddy{daddy router}
+    daddy -->|picks| gear[Gear 2nd to 5th]
+    daddy -->|routes| chain[Skill chain]
+    daddy -.->|nothing fits| outside[Find and vet outside tools]
+    outside -.->|your yes| chain
+    gear --> chain
+    chain --> luffy[luffy: profile and rules]
+    luffy --> work[plan · tdd · debug · refactor · perf]
+    work --> checks[test-plan · security · review]
+    checks --> launch[launch: deploy-ready]
+    agents[[planner · evaluator · reviewer · security-auditor · critic]] -. independent checks .-> checks
+    launch --> lessons[(.luffy/lessons.md)]
+    lessons -. next session .-> luffy
+```
+
+Hooks run underneath all of it: a guard blocks destructive shell commands, the slop scanner checks every edit, the session-start hook loads the project profile and lessons, and a pre-compact hook saves state before the context is trimmed.
+
+## The gears
+
+Gears set how much planning, testing and independent checking a piece of work gets. Each gear keeps everything from the one below and adds specific steps, listed here, so you can see exactly what you get for the extra time. `daddy` picks a gear from the risk and size of the work, and you can always name one.
+
+```mermaid
+flowchart LR
+    g2["Gear 2nd<br/>focused"] --> g3["Gear 3rd<br/>reviewed"] --> g4["Gear 4th<br/>marathon"] --> g5["Gear 5th<br/>release"]
+```
+
+| | Gear 2nd | Gear 3rd | Gear 4th | Gear 5th |
+|---|---|---|---|---|
+| **Best for** | one change in one module | cross-module work, auth, payments, data | a feature too big for one session | an app or major release, idea to deploy-ready |
+| Project profile, nearest analog, rules L1 to L14 | ✓ | ✓ | ✓ | ✓ |
+| Failing test first, full verify ladder, slop scan | ✓ | ✓ | ✓ | ✓ |
+| Written plan with runnable acceptance checks | | ✓ | ✓ | ✓ |
+| Test plan for the touched area | | ✓ | whole feature, incl. e2e | whole project, every layer |
+| Security | | scan + changed surface | full review of the feature | full threat-modelled review |
+| Independent reviewer and critic agents | | ✓ | ✓ | ✓ |
+| Clean commits and PR description | | ✓ | ✓ | ✓ |
+| Milestone contracts, evaluator runs the app | | | ✓ | ✓ |
+| Performance budget | | | ✓ | targets on main journeys |
+| Launch readiness scorecard | | | ✓ | gaps closed, release checklist, rollback |
+| Survives context resets (handoff notes) | | | ✓ | ✓ |
+| Discovery, spec sign-off, decision records, docs | | | | ✓ |
+| Red team: three agents try to break the release | | | | ✓ |
+| Stops for you at | nothing extra | risky plans | spec, scope changes, anything external | assumptions, spec and stack, before deploy |
+
+No gear deploys, publishes or spends money on its own. Gear 5th is the most thorough, and its final report still lists what was not tested and why.
 
 ## Luffy
 
 Luffy makes an agent work like a careful maintainer who just joined the team: learn how the project is built, change it in its own idiom, prove the change works, and leave nothing for a reviewer to clean up. It works on any language or architecture because it measures the project instead of assuming one.
 
-### 1. Profile
+#### 1. Profile
 
 `detect.py` reads the repository and writes `.luffy/profile.md`. It recognizes package managers and frameworks across JavaScript/TypeScript, Python, Go, Rust, Ruby, PHP, Java/Kotlin, .NET, Dart/Flutter, Elixir and Swift, then measures what the code actually does. A real excerpt:
 
@@ -100,11 +168,11 @@ It also pulls the exact commands CI runs, the conventional-commit habit and the 
 
 Then the agent reads a handful of the files the profile points at and fills in the part a script cannot: the architecture in a paragraph, which files to copy the shape of, the invariants not to break and the open questions. Re-running the profiler keeps that section. A fingerprint of the manifests and CI files tells the agent (and the session-start hook) when the profile has gone stale.
 
-### 2. Copy the nearest analog
+#### 2. Copy the nearest analog
 
 Before writing anything, the agent finds the existing code that most resembles the change (the sibling endpoint, the similar component, the related test) and copies its placement, error handling, logging and test style.
 
-### 3. Follow the rules
+#### 3. Follow the rules
 
 | ID | Rule |
 |---|---|
@@ -125,7 +193,7 @@ Before writing anything, the agent finds the existing code that most resembles t
 
 Each rule has a reason and a check. The long form, with bad and good examples, is in [skills/luffy/references/rules.md](skills/luffy/references/rules.md).
 
-### 4. Cross the finish line
+#### 4. Cross the finish line
 
 `slop.py` scans only the lines a change adds, so old code does not drown the signal:
 
@@ -159,29 +227,96 @@ Silence a line that is intended with a trailing `slop: ignore` comment. With the
 
 The agent then runs the project's own test, lint, typecheck and build commands and reports what changed, which rules it followed, what it verified and what it could not.
 
-## The skills
+#### 5. Learn from the session
+
+Each project keeps its own lessons in `.luffy/lessons.md`: commands that differ from the obvious ones, flaky tests and why, corrections from reviewers, the owner's preferences.
+
+```bash
+python3 skills/luffy/scripts/learn.py add "Integration tests need docker compose up db first" --kind command
+python3 skills/luffy/scripts/learn.py add "Owner wants one commit per feature" --kind preference
+```
+
+Repeats bump a count instead of adding a line, the list is capped at 60, and the session-start hook shows the most-confirmed ones every time a session opens. The same hook refreshes a stale profile when manifests or CI change (`DADDY_AUTOREFRESH=off` to disable). Lessons only change files inside your project; the toolkit's own skills never rewrite themselves.
+
+## Test, security and launch plans for your project
+
+These three skills are built to be specific to the project in front of them, not generic checklists.
+
+### test-plan
+
+```bash
+python3 skills/test-plan/scripts/plan_tests.py .          # preview
+python3 skills/test-plan/scripts/plan_tests.py . --write  # docs/testing/test-plan.md
+```
+
+It reads what the project is (web UI, API, CLI, mobile, background jobs, data or ML, LLM features, library) and lists the layers that apply, each with a priority, the reason and a tool, preferring tools the project already has. A CLI gets golden output tests and no browser tests; an API gets authorization tables, contract and load tests; a web app gets end-to-end journeys, accessibility and visual checks. The agent then ranks scenarios by risk, builds the missing tests in the house style, runs every layer and records the results, including what could not run here.
+
+### security
+
+```bash
+python3 skills/security/scripts/checks.py .        # which checks fit, which tools are installed
+python3 skills/security/scripts/checks.py . --run  # run them, plus a built-in committed-secret scan
+```
+
+The baseline is chosen from the files present: `npm`/`pnpm`/`yarn audit`, `pip-audit`, `govulncheck`, `cargo audit`, `bundler-audit` and `composer audit` per lockfile, gitleaks for secrets, Semgrep plus the language's own analyzer, and Trivy, Hadolint and zizmor for containers, Terraform and GitHub Actions. Missing tools are listed with their install command and installed only on your yes. Then the manual review: threat model, hunt by focus area, verify each candidate separately, rate severity from preconditions, patch with a regression test and search for variants.
+
+### launch
+
+```bash
+python3 skills/launch/scripts/ready.py .
+```
+
+```text
+**Not ready**: 2 pass, 11 warn, 1 fail
+| config     | No .env committed          | FAIL | committed: .env; rotate any real values in it |
+| deploy     | Base image pinned          | WARN | pin a version instead of node:latest          |
+| deploy     | Container runs as non-root | WARN | no USER line; the app runs as root            |
+| operations | Health check               | WARN | a server with no /health or /ready route      |
+```
+
+It checks secrets and config, lockfiles and runtime pins, the container (pinned base, non-root user, `.dockerignore`), health checks, migrations, CI, tests and README. The skill then closes the gaps in the project's style, adds a deploy setup if there is none ([patterns per stack](skills/launch/references/deploy.md)), and writes `docs/release.md` with verification and rollback steps. Deploying waits for your yes.
+
+## Finding what is not installed
+
+When a request needs something this toolkit does not have, `daddy` looks in order: what is already in the session and the project, the official package for the service, then skill collections, MCP registries, package registries and GitHub. Every outside candidate is vetted before it is proposed:
+
+```bash
+python3 skills/daddy/scripts/vet_repo.py owner/repo
+```
+
+The score weighs recent activity, adoption, license and maintenance, and lists blockers such as an archived repo or no license. The agent also reads what the code runs and can access. You get one to three options with the trade-offs, and nothing is installed or run until you say yes.
+
+## Every skill
 
 | Skill | Use it to |
 |---|---|
-| [luffy](skills/luffy/SKILL.md) | Learn any codebase and keep every change clean and in its style |
+| [daddy](skills/daddy/SKILL.md) | Route any request to the right skills and gear, and find and vet outside tools |
+| [luffy](skills/luffy/SKILL.md) | Learn any codebase, keep every change clean and in its style, and keep per-project lessons |
+| [gear-2nd](skills/gear-2nd/SKILL.md) | Do one focused change, test-first, verified and slop-free |
+| [gear-3rd](skills/gear-3rd/SKILL.md) | Plan, build, security-check and independently review a cross-module change |
+| [gear-4th](skills/gear-4th/SKILL.md) | Run a multi-session build with contracts and an evaluator that uses the running app |
+| [gear-5th](skills/gear-5th/SKILL.md) | Take a product from idea to a deploy-ready release candidate with a red-team pass |
 | [plan](skills/plan/SKILL.md) | Turn a short request into a spec and a build plan with checkable steps |
 | [marathon](skills/marathon/SKILL.md) | Run a long build to completion with a planner, a builder and an independent evaluator |
+| [test-plan](skills/test-plan/SKILL.md) | Decide every test layer a project needs, build the missing tests and run the plan |
+| [tdd](skills/tdd/SKILL.md) | Build or fix behavior test-first and write tests worth keeping |
 | [verify](skills/verify/SKILL.md) | Prove a change works with the project's real commands before saying "done" |
 | [debug](skills/debug/SKILL.md) | Find the actual cause of a bug through reproduction and evidence, then fix it with a regression test |
 | [review](skills/review/SKILL.md) | Review a diff or PR for real defects, ranked by severity with confidence |
-| [security](skills/security/SKILL.md) | Threat-model, hunt, verify and patch vulnerabilities in code you are authorized to assess |
-| [tdd](skills/tdd/SKILL.md) | Build or fix behavior test-first and write tests worth keeping |
+| [security](skills/security/SKILL.md) | Run the scanners that fit, then threat-model, hunt, verify and patch |
+| [perf](skills/perf/SKILL.md) | Set a target, benchmark, profile and keep only the changes the numbers support |
+| [launch](skills/launch/SKILL.md) | Score deploy readiness, close the gaps, and write a release checklist with rollback |
 | [refactor](skills/refactor/SKILL.md) | Restructure code in small verified steps without changing behavior |
 | [deslop](skills/deslop/SKILL.md) | Strip machine-written tells from code and prose without changing meaning |
 | [git-ship](skills/git-ship/SKILL.md) | Split work into clean commits and write PR descriptions reviewers can act on |
-| [handoff](skills/handoff/SKILL.md) | Save state so a fresh session or a teammate can pick up the work |
-| [ui-critic](skills/ui-critic/SKILL.md) | Grade a UI in a real browser on design, originality, craft and function, then iterate |
 | [docs](skills/docs/SKILL.md) | Write READMEs, references, architecture notes and ADRs grounded in the code |
+| [ui-critic](skills/ui-critic/SKILL.md) | Grade a UI in a real browser on design, originality, craft and function, then iterate |
+| [handoff](skills/handoff/SKILL.md) | Save state so a fresh session or a teammate can pick up the work |
 | [skill-forge](skills/skill-forge/SKILL.md) | Create, test and validate new skills |
 
-Skills load only when their description matches the task, so having all fifteen installed costs a few lines of context until one is needed. You can also call one by name: "use the security skill on the payments service".
+Skills load only when their description matches the task, so having all of them installed costs a few lines of context until one is needed. The full map, with agents, hooks and common chains, is in the [catalog](skills/daddy/references/catalog.md).
 
-## The harness: agents and hooks
+## Agents and hooks
 
 ### Subagents
 
@@ -193,34 +328,18 @@ Skills load only when their description matches the task, so having all fifteen 
 | [security-auditor](agents/security-auditor.md) | Verifies one suspected vulnerability at a time and rates it from its preconditions |
 | [critic](agents/critic.md) | Tries to disprove another agent's findings and drops the ones that do not hold |
 
-The pattern behind them: the agent that builds something is the wrong one to judge it. Splitting the judge into its own context, with a skeptical brief and concrete criteria, catches what self-review waves through.
+The agent that builds something is the wrong one to judge it. Each judge works in its own context with a skeptical brief and concrete criteria, which catches what self-review waves through.
 
 ### Hooks
 
 | Event | Script | What it does |
 |---|---|---|
-| Before a shell command | `hooks/guard_bash.py` | Blocks a short list of commands that are destructive and almost never intended: `rm -rf` on `/`, `~` or `.`, force-push without a lease, `curl ... \| sh`, writes to disk devices, `chmod -R 777 /`, fork bombs |
-| After Edit or Write | `skills/luffy/scripts/slop.py --hook` | Scans the text just written and returns findings to the agent so it fixes them right away |
-| Session start | `hooks/session_start.py` | Mentions the Luffy profile (and whether it is stale) and any handoff note left in the project |
+| Before a shell command | `hooks/guard_bash.py` | Blocks commands that are destructive and almost never intended: `rm -rf` on `/`, `~` or `.`, force-push without a lease, `curl ... \| sh`, writes to disk devices, `chmod -R 777 /`, fork bombs |
+| After Edit or Write | `skills/luffy/scripts/slop.py --hook` | Scans the text just written and returns findings so the agent fixes them right away |
+| Session start | `hooks/session_start.py` | Loads the Luffy profile (refreshing it when stale), the project's top lessons and any handoff note |
 | Before compaction | `hooks/pre_compact.py` | Saves branch, uncommitted changes and recent commits to `.daddy/handoff-auto.md` |
 
 All hooks exit cleanly on unexpected input, so they cannot wedge a session.
-
-## Long builds with marathon
-
-For work that outlasts one context window, the `marathon` skill runs a loop that keeps quality from drifting:
-
-```text
-plan ──► contract ──► build ──► evaluate ──┬─► pass ──► next step
-          ▲                                │
-          └──────────── fix ◄── fail ◄─────┘   (3 failed rounds: stop and report a blocker)
-```
-
-- The **planner** writes the spec and an ordered plan in `.marathon/`.
-- Before each step, builder and evaluator agree a **contract**: exactly what will be built and how it will be checked.
-- The **builder** works one step at a time and commits.
-- The **evaluator** runs the software, grades against the contract and writes a review. Any failed must-have fails the step.
-- Progress, reviews and a handoff note live in files, so a context reset or a new session continues instead of starting over.
 
 ## Configuration
 
@@ -228,8 +347,9 @@ plan ──► contract ──► build ──► evaluate ──┬─► pass 
 |---|---|---|
 | `DADDY_SLOP` | `warn` (default), `strict`, `off` | Slop hook level. `strict` adds info-level findings; `off` disables the hook |
 | `DADDY_GUARD` | unset, `off` | `off` disables the shell command guard |
+| `DADDY_AUTOREFRESH` | unset, `off` | `off` stops the session-start hook from refreshing a stale profile |
 
-Files the skills create inside your project (`.luffy/`, `.daddy/`, `.marathon/`, `SECURITY-REVIEW/`) are working files. The skills have the agent list them in `.git/info/exclude`, and the pre-compact hook does it for `.daddy/`, so they stay out of commits unless you choose to share them.
+Working files the skills create in your project (`.luffy/`, `.daddy/`, `.marathon/`, `SECURITY-REVIEW/`) stay out of commits through `.git/info/exclude` unless you choose to share them. The test plan and release checklist go in `docs/` because they are meant to be kept.
 
 ## Repository layout
 
@@ -237,14 +357,15 @@ Files the skills create inside your project (`.luffy/`, `.daddy/`, `.marathon/`,
 daddy-claude/
 ├── .claude-plugin/     plugin.json and marketplace.json
 ├── agents/             planner, evaluator, reviewer, security-auditor, critic
-├── assets/             icon
+├── assets/             icon, banner, demo, social preview
 ├── hooks/              hooks.json and the hook scripts
 ├── scripts/install.sh  copy skills into any skills directory
-├── skills/             15 skills, each a folder with SKILL.md
-│   ├── luffy/
-│   │   ├── SKILL.md
-│   │   ├── references/ rules.md, profile-guide.md
-│   │   └── scripts/    detect.py, slop.py
+├── skills/             23 skills, each a folder with SKILL.md
+│   ├── daddy/          router, repo vetting, catalog
+│   ├── luffy/          profiler, slop scanner, lessons
+│   ├── test-plan/      per-project test plan
+│   ├── security/       per-project scanner plan
+│   ├── launch/         readiness scorecard, deploy patterns
 │   └── ...
 └── tests/              pytest suite and sample projects
 ```
@@ -253,12 +374,12 @@ daddy-claude/
 
 ```bash
 pip install pytest ruff
-python -m pytest -q                                   # 77 tests
+python -m pytest -q                                   # 106 tests
 ruff check . && ruff format --check .
 python skills/skill-forge/scripts/validate.py skills  # every skill passes with no warnings
 ```
 
-CI runs these on Python 3.10, 3.12 and 3.13 on Linux and on macOS, and scans the toolkit with its own slop scanner. See [CONTRIBUTING.md](CONTRIBUTING.md) to add a skill or a rule.
+CI runs these on Python 3.10, 3.12 and 3.13 on Linux and on macOS, and scans the toolkit, docs included, with its own slop scanner. See [CONTRIBUTING.md](CONTRIBUTING.md) to add a skill or a rule.
 
 ## Credits and license
 

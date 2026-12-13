@@ -9,6 +9,15 @@ For defensive work on code the user owns or is authorized to assess. If the targ
 
 The pipeline separates **finding** from **verifying** on purpose. Finding should be generous: list anything suspicious. Verifying should be adversarial: kill anything that is not real. Asking one pass to do both quietly drops true bugs.
 
+## 0. Run the automated baseline
+
+```bash
+python3 <this skill>/scripts/checks.py .        # which checks fit this project, which tools are installed
+python3 <this skill>/scripts/checks.py . --run  # run them plus a built-in scan for committed secrets
+```
+
+The plan is chosen from the files present: dependency audits per lockfile, gitleaks for secrets, Semgrep and the language's own analyzer, and config scanners for Dockerfiles, Terraform and GitHub Actions. It installs nothing. If a useful scanner is missing, name it and its install command and ask before installing. Copy the table into `SECURITY-REVIEW/report.md` and treat every finding as a candidate for step 3, not as a confirmed bug. Scanners find the shallow half; the manual steps below find the rest.
+
 ## 1. Map the system
 
 Write `SECURITY-REVIEW/threat-model.md` (add the folder to `.git/info/exclude`; findings about unpatched issues should not land in a public commit):
@@ -71,4 +80,4 @@ For each confirmed finding:
 
 ## 6. Report
 
-Write `SECURITY-REVIEW/report.md`: a summary table (finding, severity, status, location), then one section per confirmed or likely finding with the input path, proof, impact, fix and test. List rejected candidates briefly so the next reviewer does not redo them. Do not include working exploit payloads for unpatched issues in anything that will be shared outside the team.
+Write `SECURITY-REVIEW/report.md`: the baseline table from step 0, a summary table (finding, severity, status, location), then one section per confirmed or likely finding with the input path, proof, impact, fix and test. List rejected candidates briefly so the next reviewer does not redo them. Do not include working exploit payloads for unpatched issues in anything that will be shared outside the team.
